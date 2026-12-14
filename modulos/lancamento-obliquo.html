@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lançamento oblíquo · FísicaLab</title>
+<meta name="description" content="Simulador de lançamento oblíquo com teoria resumida e questões no estilo do ENEM com resolução passo a passo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Literata:opsz,wght@7..72,600;7..72,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../index.html">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M3 24 Q14 -6 25 24" fill="none" stroke="#c1121f" stroke-width="2.5"/><circle cx="20" cy="12" r="3.5" fill="#0b4f8a"/></svg>
+      FísicaLab
+    </a>
+    <nav class="nav">
+      <a href="#simulador">Simulador</a>
+      <a href="#teoria">Teoria</a>
+      <a href="#questoes">Questões</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .head{padding:40px 0 20px}
+  .head .crumb{font-size:14px;color:var(--muted);text-decoration:none}
+  .head h1{font-size:clamp(34px,5vw,52px);margin:8px 0 10px}
+  .head p{color:var(--muted);font-size:18px;margin:0;max-width:44em}
+
+  .lab{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start}
+  .stage{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .stage canvas{display:block;width:100%;height:clamp(300px,46vw,500px);touch-action:none}
+  .read{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);background:var(--bg)}
+  .read div{padding:12px 14px;border-right:1px solid var(--line)}
+  .read div:last-child{border-right:0}
+  .read span{display:block;font-size:13px;color:var(--muted)}
+  .read b{font-family:"Literata",serif;font-size:24px;font-variant-numeric:tabular-nums}
+  .ctrl{border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:18px;background:var(--bg)}
+  .ctrl label{display:grid;gap:6px;font-size:15px;font-weight:600}
+  .ctrl .row{display:flex;justify-content:space-between;gap:8px}
+  .ctrl output{font-variant-numeric:tabular-nums;color:var(--red)}
+  .ctrl input[type=range]{width:100%;accent-color:var(--red);height:28px}
+  .ctrl select{font:16px "Inter",sans-serif;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+  .ctrl .chk{display:flex;align-items:center;gap:8px;font-weight:500}
+  .ctrl .chk input{width:20px;height:20px;accent-color:var(--blue)}
+  .ctrl .btns{display:flex;gap:10px;flex-wrap:wrap}
+  .ctrl .btns .btn{flex:1}
+  .tip{font-size:14px;color:var(--muted);margin:0;border-left:3px solid var(--blue);padding-left:10px}
+  @media(max-width:900px){.lab{grid-template-columns:minmax(0,1fr)} .read{grid-template-columns:repeat(2,minmax(0,1fr))} .read div:nth-child(2){border-right:0} .read div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+</style>
+
+<main class="wrap">
+  <section class="head">
+    <a class="crumb" href="../index.html#modulos">← todos os módulos</a>
+    <h1>Lançamento oblíquo</h1>
+    <p>Um objeto lançado com velocidade inclinada anda para frente com velocidade constante e, ao mesmo tempo, sobe e desce como se tivesse sido jogado para cima. Mexa nos controles e veja.</p>
+  </section>
+
+  <section id="simulador" class="lab">
+    <div class="stage">
+      <canvas id="cv" aria-label="Simulação da trajetória do lançamento"></canvas>
+      <div class="read">
+        <div><span>Alcance</span><b id="rR">0 m</b></div>
+        <div><span>Altura máxima</span><b id="rH">0 m</b></div>
+        <div><span>Tempo de voo</span><b id="rT">0 s</b></div>
+        <div><span>v<sub>x</sub> · v<sub>0y</sub></span><b id="rV">0 · 0</b></div>
+      </div>
+    </div>
+    <div class="ctrl">
+      <label><span class="row">Velocidade inicial <output id="oV">20 m/s</output></span><input type="range" id="v0" min="1" max="50" step="1" value="20"></label>
+      <label><span class="row">Ângulo <output id="oA">45°</output></span><input type="range" id="ang" min="0" max="90" step="1" value="45"></label>
+      <label><span class="row">Altura de lançamento <output id="oH">0 m</output></span><input type="range" id="h0" min="0" max="50" step="0.25" value="0"></label>
+      <label>Gravidade
+        <select id="grav">
+          <option value="10">Terra (g = 10 m/s², como no ENEM)</option>
+          <option value="1.6">Lua (g = 1,6 m/s²)</option>
+          <option value="3.7">Marte (g = 3,7 m/s²)</option>
+          <option value="24.8">Júpiter (g = 24,8 m/s²)</option>
+        </select>
+      </label>
+      <label class="chk"><input type="checkbox" id="vec" checked> mostrar vetores de velocidade</label>
+      <div class="btns">
+        <button class="btn red" id="fire">Lançar</button>
+        <button class="btn" id="clear">Limpar rastros</button>
+      </div>
+      <p class="tip" id="tip">Dica: lance com 30° e depois com 60°. O alcance é o mesmo!</p>
+    </div>
+  </section>
+
+<style>
+  .theory{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+  .card{border:1px solid var(--line);border-radius:14px;padding:22px}
+  .card h3{font-size:22px;margin-bottom:8px}
+  .card p{margin:0 0 10px;color:var(--muted)}
+  .f{font-family:"Literata",serif;font-size:20px;background:var(--paper);border-radius:8px;padding:10px 14px;margin:8px 0;overflow-x:auto;white-space:nowrap}
+  .f small{font-family:"Inter",sans-serif;font-size:13px;color:var(--muted);margin-left:8px}
+  .sec2{padding-top:64px}
+  .sec2 > h2{font-size:clamp(28px,3.6vw,40px)}
+  @media(max-width:760px){.theory{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+  <section id="teoria" class="sec2">
+    <h2>A ideia em uma frase: separe o movimento em dois.</h2>
+    <div class="theory">
+      <div class="card">
+        <h3>Na horizontal: velocidade constante</h3>
+        <p>Desprezando o ar, nada empurra o objeto para os lados. Então v<sub>x</sub> nunca muda.</p>
+        <div class="f">v<sub>x</sub> = v<sub>0</sub> · cos θ</div>
+        <div class="f">x = v<sub>x</sub> · t</div>
+      </div>
+      <div class="card">
+        <h3>Na vertical: a gravidade freia e depois acelera</h3>
+        <p>É igual a jogar algo para cima. A velocidade vertical diminui até zero no topo e depois cresce para baixo.</p>
+        <div class="f">v<sub>0y</sub> = v<sub>0</sub> · sen θ</div>
+        <div class="f">y = v<sub>0y</sub> · t − g t² / 2</div>
+      </div>
+      <div class="card">
+        <h3>As três fórmulas que mais caem</h3>
+        <p>Valem quando o objeto sai e volta para a mesma altura.</p>
+        <div class="f">t<sub>voo</sub> = 2 v<sub>0y</sub> / g</div>
+        <div class="f">H = v<sub>0y</sub>² / (2g)</div>
+        <div class="f">A = v<sub>0</sub>² · sen(2θ) / g</div>
+      </div>
+      <div class="card">
+        <h3>Pegadinhas clássicas</h3>
+        <p><b>No ponto mais alto a velocidade não é zero:</b> só a parte vertical zera. Sobra v<sub>x</sub>.</p>
+        <p><b>45° dá o maior alcance</b>, porque sen(2θ) vale 1 quando θ = 45°.</p>
+        <p><b>Ângulos que somam 90°</b> (30° e 60°, por exemplo) têm o mesmo alcance, mas alturas e tempos diferentes.</p>
+      </div>
+    </div>
+  </section>
+
+<style>
+  .qhead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+  .score{display:flex;gap:18px}
+  .score div{font-size:14px;color:var(--muted)}
+  .score b{display:block;font-family:"Literata",serif;font-size:28px;color:var(--ink)}
+  .qbar{height:8px;background:var(--paper);border-radius:99px;overflow:hidden;margin-bottom:22px}
+  .qbar i{display:block;height:100%;background:var(--ok);width:0}
+  .q{border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:16px}
+  .q .n{font-size:13px;font-weight:600;color:var(--red)}
+  .q .st{margin:6px 0 14px;font-size:17px}
+  .opts{display:grid;gap:8px}
+  .opt{display:flex;gap:12px;align-items:flex-start;text-align:left;font:16px "Inter",sans-serif;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;min-height:46px}
+  .opt:hover{background:var(--paper)}
+  .opt b{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:14px}
+  .opt.ok{background:var(--okbg);border-color:var(--ok)}
+  .opt.bad{background:var(--badbg);border-color:var(--bad)}
+  .opt:disabled{cursor:default}
+  .sol{display:none;margin-top:14px;border-left:3px solid var(--blue);padding:4px 0 4px 14px}
+  .sol.show{display:block}
+  .sol .verdict{font-weight:700;margin:0 0 6px}
+  .sol .verdict.ok{color:var(--ok)}
+  .sol .verdict.bad{color:var(--bad)}
+  .sol ol{margin:0;padding-left:20px;color:var(--muted)}
+  .sol li{margin-bottom:4px}
+  .q .tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  .linkbtn{background:none;border:0;color:var(--blue);font:600 15px "Inter",sans-serif;cursor:pointer;padding:10px 0}
+</style>
+
+  <section id="questoes" class="sec2">
+    <div class="qhead">
+      <div>
+        <h2>Questões no estilo do ENEM</h2>
+        <p class="sample">Questões originais do FísicaLab. Use g = 10 m/s² e despreze a resistência do ar.</p>
+      </div>
+      <div class="score"><div><b id="sOk">0</b>acertos</div><div><b id="sDone">0/0</b>respondidas</div></div>
+    </div>
+    <div class="qbar"><i id="qbar"></i></div>
+    <div id="qs"></div>
+    <button class="btn" id="resetQ">Refazer as questões</button>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>FísicaLab · <a href="../index.html">início</a></span><span>Questões originais, inspiradas no estilo da prova.</span></div></footer>
+
+<script src="../js/lancamento.js"></script>
+</body>
+</html>

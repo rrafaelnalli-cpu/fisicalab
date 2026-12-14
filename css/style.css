@@ -1,0 +1,49 @@
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0f1217);
+  --paper:light-dark(#f7f8fa,#151a22);
+  --grid:light-dark(#e6eaf0,#1f2631);
+  --ink:light-dark(#10131a,#eef1f6);
+  --muted:light-dark(#5b6472,#9aa4b2);
+  --line:light-dark(#dfe3ea,#29313d);
+  --red:light-dark(#c1121f,#ff5a66);
+  --blue:light-dark(#0b4f8a,#5aa9ec);
+  --ok:light-dark(#18794e,#4cc38a);
+  --okbg:light-dark(#e6f6ee,#12301f);
+  --bad:light-dark(#c1121f,#ff6b74);
+  --badbg:light-dark(#fdecee,#3a161b);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Inter",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Literata",Georgia,serif;font-weight:600;line-height:1.1;margin:0}
+a{color:var(--blue)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+
+/* topo */
+.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;flex-wrap:wrap}
+.logo{font-family:"Literata",serif;font-weight:700;font-size:22px;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo svg{flex:none}
+.nav{display:flex;gap:6px;flex-wrap:wrap}
+.nav a{color:var(--ink);text-decoration:none;font-size:15px;font-weight:500;padding:10px 12px;border-radius:8px}
+.nav a:hover{background:var(--paper)}
+.nav a.cta{background:var(--red);color:#fff}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:10px;font:600 16px "Inter",sans-serif;text-decoration:none;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn.blue{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn:hover{filter:brightness(1.06)}
+
+/* papel milimetrado */
+.graph{background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+
+footer{border-top:1px solid var(--line);margin-top:72px;padding:28px 0;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.sample{font-size:13px;color:var(--muted)}
