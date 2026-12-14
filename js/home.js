@@ -7,12 +7,20 @@
      svg:'<rect x="40" y="15" width="180" height="60" fill="none" stroke="var(--muted)" stroke-width="2"/><path d="M100 15 l6 -8 l8 16 l8 -16 l8 16 l8 -16 l6 8" fill="var(--bg)" stroke="var(--red)" stroke-width="2.5"/><line x1="36" y1="38" x2="44" y2="38" stroke="var(--blue)" stroke-width="3"/><line x1="32" y1="52" x2="48" y2="52" stroke="var(--blue)" stroke-width="3"/>'},
     {t:"Ondas", url:"modulos/ondas.html", on:true, d:"Frequência, comprimento de onda e velocidade.",
      svg:'<path d="M0 45 C20 5 40 5 60 45 S100 85 120 45 S160 5 180 45 S220 85 240 45 S280 5 300 45" fill="none" stroke="var(--blue)" stroke-width="3"/><line x1="0" y1="45" x2="260" y2="45" stroke="var(--muted)" stroke-dasharray="4 4"/>'},
-    {t:"Óptica", url:"modulos/optica.html", on:true, d:"Reflexão, refração e lentes.",
+    {t:"Óptica", url:"modulos/optica.html", on:true, d:"Reflexão, refração e reflexão total.",
      svg:'<line x1="0" y1="50" x2="260" y2="50" stroke="var(--muted)"/><path d="M40 10 L130 50 L210 80" fill="none" stroke="var(--red)" stroke-width="3"/><rect x="0" y="50" width="260" height="40" fill="var(--blue)" opacity=".12"/>'},
     {t:"Trigonometria", url:"modulos/trigonometria.html", on:true, d:"Seno, cosseno e tangente no círculo unitário.",
      svg:'<circle cx="130" cy="45" r="38" fill="none" stroke="var(--muted)" stroke-width="2"/><line x1="130" y1="45" x2="158" y2="20" stroke="var(--red)" stroke-width="3"/><line x1="158" y1="20" x2="158" y2="45" stroke="var(--blue)" stroke-width="3"/>'},
     {t:"Movimento harmônico", url:"modulos/mhs.html", on:true, d:"Molas, pêndulos e energia que vai e volta.",
-     svg:'<path d="M20 45 l10 -14 l10 28 l10 -28 l10 28 l10 -28 l10 28 l10 -14" fill="none" stroke="var(--muted)" stroke-width="2.5"/><rect x="100" y="25" width="44" height="40" rx="4" fill="var(--blue)"/><line x1="0" y1="66" x2="260" y2="66" stroke="var(--muted)"/>'}
+     svg:'<path d="M20 45 l10 -14 l10 28 l10 -28 l10 28 l10 -28 l10 28 l10 -14" fill="none" stroke="var(--muted)" stroke-width="2.5"/><rect x="100" y="25" width="44" height="40" rx="4" fill="var(--blue)"/><line x1="0" y1="66" x2="260" y2="66" stroke="var(--muted)"/>'},
+    {t:"Leis de Newton", d:"Inércia, F = m · a, ação e reação e plano inclinado.", url:"modulos/newton.html", on:true,
+     svg:'<path d="M20 80 L240 80 L20 20 Z" fill="var(--paper)" stroke="var(--muted)" stroke-width="2"/><rect x="95" y="22" width="30" height="30" fill="var(--blue)" transform="rotate(15 110 37)"/><line x1="110" y1="40" x2="110" y2="85" stroke="var(--red)" stroke-width="3"/>'},
+    {t:"Energia mecânica", d:"Energia potencial, cinética, conservação e potência.",  url:"modulos/energia.html", on:true,
+     svg:'<path d="M20 10 Q130 150 240 10" fill="none" stroke="var(--muted)" stroke-width="3"/><circle cx="60" cy="38" r="9" fill="var(--blue)"/><line x1="20" y1="10" x2="240" y2="10" stroke="var(--red)" stroke-dasharray="5 5"/>'},
+    {t:"Hidrostática", d:"Densidade, empuxo, pressão e prensa hidráulica.", url:"modulos/hidrostatica.html", on:true,
+     svg:'<rect x="40" y="35" width="180" height="50" fill="var(--blue)" opacity=".2"/><path d="M40 10 V85 H220 V10" fill="none" stroke="var(--muted)" stroke-width="2.5"/><rect x="110" y="20" width="36" height="30" fill="#c9a36b"/><line x1="40" y1="35" x2="220" y2="35" stroke="var(--blue)" stroke-width="2"/>'},
+    {t:"Função do 2º grau", d:"Parábola, raízes, Bhaskara, vértice e máximo ou mínimo.", url:"modulos/funcao-2-grau.html", on:true,
+     svg:'<line x1="10" y1="60" x2="250" y2="60" stroke="var(--muted)"/><line x1="130" y1="5" x2="130" y2="88" stroke="var(--muted)"/><path d="M60 10 Q130 140 200 10" fill="none" stroke="var(--blue)" stroke-width="3"/><circle cx="91" cy="60" r="5" fill="var(--red)"/><circle cx="169" cy="60" r="5" fill="var(--red)"/>'}
   ];
   document.getElementById('mods').innerHTML = MODS.map(m => {
     const inner = `<svg viewBox="0 0 260 90" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${m.svg}</svg><span class="tag">${m.on ? 'Disponível' : 'Em breve'}</span><h3>${m.t}</h3><p>${m.d}</p>`;

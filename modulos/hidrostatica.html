@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hidrostática · FísicaLab</title>
+<meta name="description" content="Simulador de flutuação com densidade e empuxo, pressão e prensa hidráulica, com questões no estilo do ENEM.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Literata:opsz,wght@7..72,600;7..72,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/modulo.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../index.html">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M3 24 Q14 -6 25 24" fill="none" stroke="#c1121f" stroke-width="2.5"/><circle cx="20" cy="12" r="3.5" fill="#0b4f8a"/></svg>
+      FísicaLab
+    </a>
+    <nav class="nav">
+      <a href="#simulador">Simulador</a>
+      <a href="#teoria">Teoria</a>
+      <a href="#questoes">Questões</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="head">
+    <a class="crumb" href="../index.html#modulos">← todos os módulos</a>
+    <h1>Hidrostática</h1>
+    <p>Por que um navio de aço flutua e uma moeda afunda? Mude a densidade do objeto e o líquido e veja o empuxo decidir.</p>
+  </section>
+
+  <section id="simulador" class="lab">
+    <div class="stage">
+      <canvas id="cv" aria-label="Objeto num tanque de líquido flutuando ou afundando"></canvas>
+      <div class="read">
+        <div><span>Peso</span><b id="rP">–</b></div>
+        <div><span>Empuxo máximo</span><b id="rE">–</b></div>
+        <div><span>Parte submersa</span><b id="rFr">–</b></div>
+        <div><span>Situação</span><b id="rS">–</b></div>
+      </div>
+    </div>
+    <div class="ctrl">
+      <label><span class="row">Densidade do objeto <output id="o_rho"></output></span><input type="range" id="rho" min="100" max="8000" step="50" value="600" data-unit=" kg/m³"></label>
+      <label>Líquido<select id="liq"><option value="1000">Água (1000 kg/m³)</option><option value="1030">Água do mar (1030 kg/m³)</option><option value="800">Óleo (800 kg/m³)</option><option value="13600">Mercúrio (13600 kg/m³)</option></select></label>
+      <div class="btns"><button class="btn" data-rho="920">Gelo</button><button class="btn" data-rho="700">Madeira</button><button class="btn" data-rho="7800">Ferro</button></div>
+      <p class="tip" id="tip">O objeto tem 1 litro de volume. Coloque ferro no mercúrio e veja o que acontece.</p>
+    </div>
+  </section>
+
+  <section id="teoria" class="sec2">
+    <h2>Tudo depende da comparação entre densidades.</h2>
+    <div class="theory">
+      <div class="card">
+        <h3>Densidade</h3>
+        <p>É quanto de massa cabe em cada volume. Água tem 1 g/cm³ = 1000 kg/m³.</p><div class="f">d = m / V</div>
+      </div>
+      <div class="card">
+        <h3>Empuxo (Arquimedes)</h3>
+        <p>O líquido empurra para cima com força igual ao peso do líquido deslocado.</p><div class="f">E = d<sub>líquido</sub> · V<sub>submerso</sub> · g</div><p>Se o objeto é menos denso que o líquido, flutua com uma fração submersa igual a d<sub>objeto</sub> / d<sub>líquido</sub>.</p>
+      </div>
+      <div class="card">
+        <h3>Pressão hidrostática</h3>
+        <p>Cada 10 m de água acrescentam cerca de 1 atmosfera.</p><div class="f">p = p<sub>atm</sub> + d · g · h</div>
+      </div>
+      <div class="card">
+        <h3>Pascal: prensa hidráulica</h3>
+        <p>A pressão aplicada num ponto do líquido chega igual a todos os pontos. Com áreas diferentes, a força é multiplicada.</p><div class="f">F₁ / A₁ = F₂ / A₂</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="questoes" class="sec2">
+    <div class="qhead">
+      <div>
+        <h2>Questões no estilo do ENEM</h2>
+        <p class="sample">Questões originais do FísicaLab. Use g = 10 m/s² e densidade da água 1000 kg/m³ = 1 g/cm³.</p>
+      </div>
+      <div class="score"><div><b id="sOk">0</b>acertos</div><div><b id="sDone">0/0</b>respondidas</div></div>
+    </div>
+    <div class="qbar"><i id="qbar"></i></div>
+    <div id="qs"></div>
+    <button class="btn" id="resetQ">Refazer as questões</button>
+  </section>
+
+  <section class="others">
+    <h2>Outros módulos</h2>
+    <nav><a href="lancamento-obliquo.html">Lançamento oblíquo</a><a href="circuitos.html">Circuitos elétricos</a><a href="ondas.html">Ondas</a><a href="optica.html">Óptica</a><a href="trigonometria.html">Trigonometria</a><a href="mhs.html">Movimento harmônico</a><a href="newton.html">Leis de Newton</a><a href="energia.html">Energia mecânica</a><a href="hidrostatica.html" class="here">Hidrostática</a><a href="funcao-2-grau.html">Função do 2º grau</a></nav>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>FísicaLab · <a href="../index.html">início</a></span><span>Questões originais, inspiradas no estilo da prova.</span></div></footer>
+
+<script src="../js/comum.js"></script>
+<script src="../js/hidrostatica.js"></script>
+</body>
+</html>

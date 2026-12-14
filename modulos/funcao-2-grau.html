@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Função do 2º grau · FísicaLab</title>
+<meta name="description" content="Gráfico interativo da parábola y = ax² + bx + c com raízes, vértice e delta, com questões no estilo do ENEM.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Literata:opsz,wght@7..72,600;7..72,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/modulo.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../index.html">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M3 24 Q14 -6 25 24" fill="none" stroke="#c1121f" stroke-width="2.5"/><circle cx="20" cy="12" r="3.5" fill="#0b4f8a"/></svg>
+      FísicaLab
+    </a>
+    <nav class="nav">
+      <a href="#simulador">Simulador</a>
+      <a href="#teoria">Teoria</a>
+      <a href="#questoes">Questões</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="head">
+    <a class="crumb" href="../index.html#modulos">← todos os módulos</a>
+    <h1>Função do 2º grau</h1>
+    <p>Toda função do 2º grau desenha uma parábola. Mexa em a, b e c e veja as raízes, o vértice e o delta mudarem juntos.</p>
+  </section>
+
+  <section id="simulador" class="lab">
+    <div class="stage">
+      <canvas id="cv" aria-label="Gráfico da parábola com raízes e vértice marcados"></canvas>
+      <div class="read">
+        <div><span>Δ (delta)</span><b id="rD">–</b></div>
+        <div><span>Raízes</span><b id="rR">–</b></div>
+        <div><span>Vértice</span><b id="rV">–</b></div>
+        <div><span>Concavidade</span><b id="rC">–</b></div>
+      </div>
+    </div>
+    <div class="ctrl">
+      <label><span class="row">a <output id="o_a"></output></span><input type="range" id="a" min="-3" max="3" step="0.5" value="1" data-unit=""></label>
+      <label><span class="row">b <output id="o_b"></output></span><input type="range" id="b" min="-10" max="10" step="1" value="-4" data-unit=""></label>
+      <label><span class="row">c <output id="o_c"></output></span><input type="range" id="c" min="-10" max="10" step="1" value="3" data-unit=""></label>
+      <label class="chk"><input type="checkbox" id="axis" checked> mostrar eixo de simetria</label>
+      <p class="tip" id="tip">Deixe a = 0 e a parábola vira uma reta: aí não é mais uma função do 2º grau.</p>
+    </div>
+  </section>
+
+  <section id="teoria" class="sec2">
+    <h2>Três números decidem o formato da parábola.</h2>
+    <div class="theory">
+      <div class="card">
+        <h3>O papel de a, b e c</h3>
+        <p><b>a</b> decide a concavidade: a &gt; 0 abre para cima, a &lt; 0 abre para baixo. <b>c</b> é onde a parábola corta o eixo y. <b>b</b> desloca o vértice para os lados.</p><div class="f">f(x) = a x² + b x + c</div>
+      </div>
+      <div class="card">
+        <h3>Raízes e Bhaskara</h3>
+        <p>As raízes são os x onde f(x) = 0, ou seja, onde a parábola corta o eixo x.</p><div class="f">Δ = b² − 4ac</div><div class="f">x = (−b ± √Δ) / 2a</div><p>Δ &gt; 0: duas raízes. Δ = 0: uma raiz. Δ &lt; 0: nenhuma raiz real.</p>
+      </div>
+      <div class="card">
+        <h3>Vértice: máximo ou mínimo</h3>
+        <p>No ENEM aparece como lucro máximo, altura máxima ou custo mínimo.</p><div class="f">x<sub>v</sub> = −b / 2a</div><div class="f">y<sub>v</sub> = −Δ / 4a</div>
+      </div>
+      <div class="card">
+        <h3>Soma e produto</h3>
+        <p>Um atalho para achar raízes de cabeça quando a = 1.</p><div class="f">x₁ + x₂ = −b / a   x₁ · x₂ = c / a</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="questoes" class="sec2">
+    <div class="qhead">
+      <div>
+        <h2>Questões no estilo do ENEM</h2>
+        <p class="sample">Questões originais do FísicaLab.</p>
+      </div>
+      <div class="score"><div><b id="sOk">0</b>acertos</div><div><b id="sDone">0/0</b>respondidas</div></div>
+    </div>
+    <div class="qbar"><i id="qbar"></i></div>
+    <div id="qs"></div>
+    <button class="btn" id="resetQ">Refazer as questões</button>
+  </section>
+
+  <section class="others">
+    <h2>Outros módulos</h2>
+    <nav><a href="lancamento-obliquo.html">Lançamento oblíquo</a><a href="circuitos.html">Circuitos elétricos</a><a href="ondas.html">Ondas</a><a href="optica.html">Óptica</a><a href="trigonometria.html">Trigonometria</a><a href="mhs.html">Movimento harmônico</a><a href="newton.html">Leis de Newton</a><a href="energia.html">Energia mecânica</a><a href="hidrostatica.html">Hidrostática</a><a href="funcao-2-grau.html" class="here">Função do 2º grau</a></nav>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>FísicaLab · <a href="../index.html">início</a></span><span>Questões originais, inspiradas no estilo da prova.</span></div></footer>
+
+<script src="../js/comum.js"></script>
+<script src="../js/funcao-2-grau.js"></script>
+</body>
+</html>

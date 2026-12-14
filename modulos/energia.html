@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Energia mecânica · FísicaLab</title>
+<meta name="description" content="Simulador de skate numa rampa com energia cinética, potencial e perdas por atrito, com questões no estilo do ENEM.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Literata:opsz,wght@7..72,600;7..72,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/modulo.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../index.html">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M3 24 Q14 -6 25 24" fill="none" stroke="#c1121f" stroke-width="2.5"/><circle cx="20" cy="12" r="3.5" fill="#0b4f8a"/></svg>
+      FísicaLab
+    </a>
+    <nav class="nav">
+      <a href="#simulador">Simulador</a>
+      <a href="#teoria">Teoria</a>
+      <a href="#questoes">Questões</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="head">
+    <a class="crumb" href="../index.html#modulos">← todos os módulos</a>
+    <h1>Energia mecânica</h1>
+    <p>Energia não some: ela muda de forma. Solte o skatista de alturas diferentes e acompanhe a troca entre energia potencial e cinética.</p>
+  </section>
+
+  <section id="simulador" class="lab">
+    <div class="stage">
+      <canvas id="cv" aria-label="Skatista numa rampa em U com barras de energia"></canvas>
+      <div class="read">
+        <div><span>Energia inicial</span><b id="rEp0">–</b></div>
+        <div><span>Velocidade no fundo</span><b id="rVmax">–</b></div>
+        <div><span>Altura agora</span><b id="rH">–</b></div>
+        <div><span>Velocidade agora</span><b id="rV">–</b></div>
+      </div>
+    </div>
+    <div class="ctrl">
+      <label><span class="row">Altura de largada <output id="o_h"></output></span><input type="range" id="h" min="1" max="10" step="0.5" value="5" data-unit=" m"></label>
+      <label><span class="row">Massa <output id="o_m"></output></span><input type="range" id="m" min="20" max="100" step="5" value="50" data-unit=" kg"></label>
+      <label class="chk"><input type="checkbox" id="fric"> com atrito</label>
+      <div class="btns"><button class="btn red" id="go">Soltar</button><button class="btn" id="stop">Parar</button></div>
+      <p class="tip" id="tip">Sem atrito, o skatista sempre volta exatamente à altura de onde saiu.</p>
+    </div>
+  </section>
+
+  <section id="teoria" class="sec2">
+    <h2>Energia mecânica = cinética + potencial.</h2>
+    <div class="theory">
+      <div class="card">
+        <h3>Energia potencial gravitacional</h3>
+        <p>É a energia guardada pela altura. Quanto mais alto e mais pesado, mais energia.</p><div class="f">E<sub>p</sub> = m · g · h</div>
+      </div>
+      <div class="card">
+        <h3>Energia cinética</h3>
+        <p>É a energia do movimento. Dobrar a velocidade quadruplica a energia.</p><div class="f">E<sub>c</sub> = m · v² / 2</div>
+      </div>
+      <div class="card">
+        <h3>Conservação</h3>
+        <p>Sem atrito, a soma não muda: o que se perde de altura vira velocidade. Por isso a velocidade no fundo não depende da massa.</p><div class="f">m g h = m v² / 2  →  v = √(2 g h)</div>
+      </div>
+      <div class="card">
+        <h3>Trabalho e potência</h3>
+        <p>Com atrito, parte da energia vira calor e som. Potência é a rapidez com que a energia é transformada.</p><div class="f">P = E / Δt</div><p>Uma hidrelétrica transforma energia potencial da água em cinética e depois em elétrica.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="questoes" class="sec2">
+    <div class="qhead">
+      <div>
+        <h2>Questões no estilo do ENEM</h2>
+        <p class="sample">Questões originais do FísicaLab. Use g = 10 m/s² e despreze o atrito quando não for citado.</p>
+      </div>
+      <div class="score"><div><b id="sOk">0</b>acertos</div><div><b id="sDone">0/0</b>respondidas</div></div>
+    </div>
+    <div class="qbar"><i id="qbar"></i></div>
+    <div id="qs"></div>
+    <button class="btn" id="resetQ">Refazer as questões</button>
+  </section>
+
+  <section class="others">
+    <h2>Outros módulos</h2>
+    <nav><a href="lancamento-obliquo.html">Lançamento oblíquo</a><a href="circuitos.html">Circuitos elétricos</a><a href="ondas.html">Ondas</a><a href="optica.html">Óptica</a><a href="trigonometria.html">Trigonometria</a><a href="mhs.html">Movimento harmônico</a><a href="newton.html">Leis de Newton</a><a href="energia.html" class="here">Energia mecânica</a><a href="hidrostatica.html">Hidrostática</a><a href="funcao-2-grau.html">Função do 2º grau</a></nav>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>FísicaLab · <a href="../index.html">início</a></span><span>Questões originais, inspiradas no estilo da prova.</span></div></footer>
+
+<script src="../js/comum.js"></script>
+<script src="../js/energia.js"></script>
+</body>
+</html>
