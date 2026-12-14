@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matemática essencial · FísicaLab</title>
+<meta name="description" content="Aulas interativas de matemática básica para o ENEM: equações, funções, inequações, sistemas, porcentagem, regra de três e juros.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Literata:opsz,wght@7..72,600;7..72,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/modulo.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../index.html">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M3 24 Q14 -6 25 24" fill="none" stroke="#c1121f" stroke-width="2.5"/><circle cx="20" cy="12" r="3.5" fill="#0b4f8a"/></svg>
+      FísicaLab
+    </a>
+    <nav class="nav">
+      <a href="../index.html#modulos">Módulos</a>
+      <a href="index.html">Matemática</a>
+      
+    </nav>
+  </div>
+</header>
+
+<style>
+  .mhero{padding:48px 0 28px;border-bottom:1px solid var(--line)}
+  .mhero h1{font-size:clamp(36px,5.4vw,56px);margin-bottom:14px}
+  .mhero p{font-size:19px;color:var(--muted);max-width:40em;margin:0}
+  .trilha{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:32px}
+  .aula{border:1px solid var(--line);border-radius:14px;padding:22px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:6px;background:var(--bg)}
+  .aula:hover{background:var(--paper);border-color:var(--blue)}
+  .aula .sym{font-family:"Literata",serif;font-size:34px;font-weight:700;color:var(--blue);line-height:1;margin-bottom:8px}
+  .aula .num{font-size:13px;font-weight:600;color:var(--red)}
+  .aula h3{font-size:22px}
+  .aula p{margin:0;color:var(--muted);font-size:15px}
+  .dica{margin-top:40px;border-left:3px solid var(--blue);padding:6px 0 6px 16px;color:var(--muted);max-width:44em}
+</style>
+<section class="mhero graph">
+  <div class="wrap">
+    <h1>Matemática essencial</h1>
+    <p>A base que aparece em quase toda questão do ENEM, de física ou de matemática. Cada aula tem uma ferramenta que resolve passo a passo, uma explicação curta e exercícios com resolução.</p>
+  </div>
+</section>
+<main class="wrap">
+  <div class="trilha">
+      <a class="aula" href="equacao-1-grau.html"><span class="sym">x</span><span class="num">Aula 1</span><h3>Equação do 1º grau</h3><p>Isolar o x passo a passo, com problemas do dia a dia.</p></a>
+      <a class="aula" href="equacao-2-grau.html"><span class="sym">x²</span><span class="num">Aula 2</span><h3>Equação do 2º grau</h3><p>Bhaskara, delta, soma e produto e casos incompletos.</p></a>
+      <a class="aula" href="funcao-afim.html"><span class="sym">f(x)</span><span class="num">Aula 3</span><h3>Função do 1º grau</h3><p>Retas, coeficiente angular, zero da função e gráficos.</p></a>
+      <a class="aula" href="inequacoes.html"><span class="sym">></span><span class="num">Aula 4</span><h3>Inequações</h3><p>Desigualdades, intervalos e quando inverter o sinal.</p></a>
+      <a class="aula" href="sistemas.html"><span class="sym">{ }</span><span class="num">Aula 5</span><h3>Sistemas de equações</h3><p>Duas equações, duas incógnitas e o ponto de encontro das retas.</p></a>
+      <a class="aula" href="porcentagem.html"><span class="sym">%</span><span class="num">Aula 6</span><h3>Porcentagem</h3><p>Descontos, aumentos, fator multiplicativo e variação.</p></a>
+      <a class="aula" href="regra-de-tres.html"><span class="sym">∝</span><span class="num">Aula 7</span><h3>Regra de três</h3><p>Grandezas diretamente e inversamente proporcionais.</p></a>
+      <a class="aula" href="juros.html"><span class="sym">R$</span><span class="num">Aula 8</span><h3>Juros simples e compostos</h3><p>Montante, taxa, tempo e a diferença entre os dois.</p></a>
+  </div>
+  <p class="dica">Sugestão de trilha: siga a ordem das aulas. Equações e porcentagem aparecem em quase todas as provas; juros e sistemas costumam vir em problemas contextualizados.</p>
+</main>
+<footer><div class="wrap"><span>FísicaLab · <a href="../index.html">início</a></span><span>Exercícios originais, inspirados no estilo da prova.</span></div></footer>
+</body>
+</html>

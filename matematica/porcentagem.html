@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Porcentagem · FísicaLab</title>
+<meta name="description" content="Aula interativa de porcentagem com descontos, aumentos, aumentos sucessivos e exercícios no estilo do ENEM.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Literata:opsz,wght@7..72,600;7..72,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/modulo.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../index.html">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M3 24 Q14 -6 25 24" fill="none" stroke="#c1121f" stroke-width="2.5"/><circle cx="20" cy="12" r="3.5" fill="#0b4f8a"/></svg>
+      FísicaLab
+    </a>
+    <nav class="nav">
+      <a href="../index.html#modulos">Módulos</a>
+      <a href="index.html">Matemática</a>
+      <a href="#simulador">Ferramenta</a>
+      <a href="#questoes">Exercícios</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="head">
+    <a class="crumb" href="index.html">← Matemática essencial</a>
+    <h1>Porcentagem</h1>
+    <p>Porcentagem é uma fração com denominador 100. Escolha o tipo de conta e veja a resolução com fator multiplicativo.</p>
+  </section>
+
+  <section id="simulador" class="lab">
+    <div class="stage">
+      <div class="steps" id="steps" aria-live="polite"></div>
+      <div class="read">
+        <div><span>Conta</span><b id="rIn">–</b></div>
+        <div><span>Fator</span><b id="rF">–</b></div>
+        <div><span>Resultado</span><b id="rR">–</b></div>
+        <div><span>Variação</span><b id="rV">–</b></div>
+      </div>
+    </div>
+    <div class="ctrl">
+      <label>Tipo de conta<select id="mode"><option value="de">Quanto é x% de um valor</option><option value="aum">Aumento de x%</option><option value="desc">Desconto de x%</option><option value="suc">Aumento e depois desconto de x%</option></select></label>
+      <label><span class="row">Porcentagem x <output id="o_p"></output></span><input type="range" id="p" min="1" max="100" step="1" value="20" data-unit="%"></label>
+      <label><span class="row">Valor <output id="o_v"></output></span><input type="range" id="v" min="10" max="2000" step="10" value="250" data-unit=""></label>
+      <p class="tip" id="tip">O truque do fator: aumento de x% é multiplicar por (1 + x/100); desconto é multiplicar por (1 − x/100).</p>
+    </div>
+  </section>
+
+  <section id="teoria" class="sec2">
+    <h2>Tudo vira multiplicação.</h2>
+    <div class="theory">
+      <div class="card">
+        <h3>O que é</h3>
+        <div class="f">x% = x / 100</div><div class="f">20% de 250 = 0,20 · 250 = 50</div>
+      </div>
+      <div class="card">
+        <h3>Fator multiplicativo</h3>
+        <div class="f">aumento de 30%  →  × 1,30</div><div class="f">desconto de 30%  →  × 0,70</div>
+      </div>
+      <div class="card">
+        <h3>Aumentos sucessivos</h3>
+        <p>Multiplique os fatores, não some as porcentagens. Aumentar 10% e depois descontar 10% dá × 1,1 × 0,9 = × 0,99: o preço cai 1%.</p>
+      </div>
+      <div class="card">
+        <h3>Variação percentual</h3>
+        <div class="f">variação = (final − inicial) / inicial</div><p>De 200 para 230: 30 / 200 = 0,15 = 15% de aumento.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="questoes" class="sec2">
+    <div class="qhead">
+      <div>
+        <h2>Exercícios no estilo do ENEM</h2>
+        <p class="sample">Exercícios originais do FísicaLab.</p>
+      </div>
+      <div class="score"><div><b id="sOk">0</b>acertos</div><div><b id="sDone">0/0</b>respondidas</div></div>
+    </div>
+    <div class="qbar"><i id="qbar"></i></div>
+    <div id="qs"></div>
+    <button class="btn" id="resetQ">Refazer os exercícios</button>
+  </section>
+
+  <section class="others">
+    <h2>Outras aulas de matemática</h2>
+    <nav><a href="equacao-1-grau.html">Equação do 1º grau</a><a href="equacao-2-grau.html">Equação do 2º grau</a><a href="funcao-afim.html">Função do 1º grau</a><a href="inequacoes.html">Inequações</a><a href="sistemas.html">Sistemas de equações</a><a href="porcentagem.html" class="here">Porcentagem</a><a href="regra-de-tres.html">Regra de três</a><a href="juros.html">Juros simples e compostos</a></nav>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>FísicaLab · <a href="../index.html">início</a> · <a href="index.html">matemática</a></span><span>Exercícios originais, inspirados no estilo da prova.</span></div></footer>
+
+<script src="../js/comum.js"></script>
+<script src="../js/mat/porcentagem.js"></script>
+</body>
+</html>

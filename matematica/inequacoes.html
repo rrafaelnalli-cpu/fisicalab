@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inequações · FísicaLab</title>
+<meta name="description" content="Aula interativa de inequações do 1º grau com reta numérica, intervalos e exercícios no estilo do ENEM.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Literata:opsz,wght@7..72,600;7..72,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/modulo.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../index.html">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M3 24 Q14 -6 25 24" fill="none" stroke="#c1121f" stroke-width="2.5"/><circle cx="20" cy="12" r="3.5" fill="#0b4f8a"/></svg>
+      FísicaLab
+    </a>
+    <nav class="nav">
+      <a href="../index.html#modulos">Módulos</a>
+      <a href="index.html">Matemática</a>
+      <a href="#simulador">Ferramenta</a>
+      <a href="#questoes">Exercícios</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="head">
+    <a class="crumb" href="index.html">← Matemática essencial</a>
+    <h1>Inequações</h1>
+    <p>Inequação é como equação, mas a resposta é um pedaço inteiro da reta. Escolha o sinal e os números e veja o conjunto solução pintado.</p>
+  </section>
+
+  <section id="simulador" class="lab">
+    <div class="stage">
+      <canvas id="cv" aria-label="Reta numérica com o conjunto solução da inequação"></canvas>
+      <div class="read">
+        <div><span>Inequação</span><b id="rIn">–</b></div>
+        <div><span>Solução</span><b id="rS">–</b></div>
+        <div><span>Intervalo</span><b id="rInt">–</b></div>
+        <div><span>Inverteu o sinal?</span><b id="rInv">–</b></div>
+      </div>
+    </div>
+    <div class="ctrl">
+      <label><span class="row">a <output id="o_a"></output></span><input type="range" id="a" min="-6" max="6" step="1" value="2" data-unit=""></label>
+      <label><span class="row">b <output id="o_b"></output></span><input type="range" id="b" min="-10" max="10" step="1" value="-4" data-unit=""></label>
+      <label>Sinal<select id="op"><option value=">">>  (maior que)</option><option value=">=">≥  (maior ou igual)</option><option value="<"><  (menor que)</option><option value="<=">≤  (menor ou igual)</option></select></label>
+      <label><span class="row">c <output id="o_c"></output></span><input type="range" id="c" min="-10" max="10" step="1" value="6" data-unit=""></label>
+      <p class="tip" id="tip">Deixe a negativo e repare: ao dividir por número negativo, o sinal vira.</p>
+    </div>
+  </section>
+
+  <section id="teoria" class="sec2">
+    <h2>Resolva como equação, com um cuidado só.</h2>
+    <div class="theory">
+      <div class="card">
+        <h3>A regra de ouro</h3>
+        <p>Somar, subtrair, multiplicar ou dividir por número <b>positivo</b> mantém o sinal. Multiplicar ou dividir por número <b>negativo</b> inverte o sinal.</p><div class="f">−2x &gt; 6  →  x &lt; −3</div>
+      </div>
+      <div class="card">
+        <h3>Exemplo</h3>
+        <div class="f">2x − 4 &gt; 6</div><div class="f">2x &gt; 10</div><div class="f">x &gt; 5</div><p>Solução: todos os números maiores que 5.</p>
+      </div>
+      <div class="card">
+        <h3>Intervalos</h3>
+        <p>Bolinha aberta: o número não entra (&lt; ou &gt;). Bolinha fechada: entra (≤ ou ≥).</p><div class="f">x &gt; 5  ⟺  ]5, +∞[</div><div class="f">x ≤ 2  ⟺  ]−∞, 2]</div>
+      </div>
+      <div class="card">
+        <h3>Inequação do 2º grau</h3>
+        <p>Ache as raízes e estude o sinal da parábola. Em x² − 4 &lt; 0, as raízes são −2 e 2, e a parábola (a &gt; 0) fica negativa entre elas: −2 &lt; x &lt; 2.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="questoes" class="sec2">
+    <div class="qhead">
+      <div>
+        <h2>Exercícios no estilo do ENEM</h2>
+        <p class="sample">Exercícios originais do FísicaLab.</p>
+      </div>
+      <div class="score"><div><b id="sOk">0</b>acertos</div><div><b id="sDone">0/0</b>respondidas</div></div>
+    </div>
+    <div class="qbar"><i id="qbar"></i></div>
+    <div id="qs"></div>
+    <button class="btn" id="resetQ">Refazer os exercícios</button>
+  </section>
+
+  <section class="others">
+    <h2>Outras aulas de matemática</h2>
+    <nav><a href="equacao-1-grau.html">Equação do 1º grau</a><a href="equacao-2-grau.html">Equação do 2º grau</a><a href="funcao-afim.html">Função do 1º grau</a><a href="inequacoes.html" class="here">Inequações</a><a href="sistemas.html">Sistemas de equações</a><a href="porcentagem.html">Porcentagem</a><a href="regra-de-tres.html">Regra de três</a><a href="juros.html">Juros simples e compostos</a></nav>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>FísicaLab · <a href="../index.html">início</a> · <a href="index.html">matemática</a></span><span>Exercícios originais, inspirados no estilo da prova.</span></div></footer>
+
+<script src="../js/comum.js"></script>
+<script src="../js/mat/inequacoes.js"></script>
+</body>
+</html>

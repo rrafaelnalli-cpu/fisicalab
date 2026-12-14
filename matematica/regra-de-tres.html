@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Regra de três · FísicaLab</title>
+<meta name="description" content="Aula interativa de regra de três simples, direta e inversa, com exercícios no estilo do ENEM.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Literata:opsz,wght@7..72,600;7..72,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/modulo.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../index.html">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M3 24 Q14 -6 25 24" fill="none" stroke="#c1121f" stroke-width="2.5"/><circle cx="20" cy="12" r="3.5" fill="#0b4f8a"/></svg>
+      FísicaLab
+    </a>
+    <nav class="nav">
+      <a href="../index.html#modulos">Módulos</a>
+      <a href="index.html">Matemática</a>
+      <a href="#simulador">Ferramenta</a>
+      <a href="#questoes">Exercícios</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="head">
+    <a class="crumb" href="index.html">← Matemática essencial</a>
+    <h1>Regra de três</h1>
+    <p>Se você sabe três valores e a relação entre as grandezas, descobre o quarto. A chave é saber se a proporção é direta ou inversa.</p>
+  </section>
+
+  <section id="simulador" class="lab">
+    <div class="stage">
+      <div class="steps" id="steps" aria-live="polite"></div>
+      <div class="read">
+        <div><span>Tipo</span><b id="rT">–</b></div>
+        <div><span>Montagem</span><b id="rM">–</b></div>
+        <div><span>Resultado</span><b id="rX">–</b></div>
+        <div><span>Constante</span><b id="rK">–</b></div>
+      </div>
+    </div>
+    <div class="ctrl">
+      <label>Tipo de proporção<select id="tipo"><option value="dir">Direta (uma sobe, a outra sobe)</option><option value="inv">Inversa (uma sobe, a outra desce)</option></select></label>
+      <label><span class="row">Grandeza A, situação 1 <output id="o_a1"></output></span><input type="range" id="a1" min="1" max="200" step="1" value="4" data-unit=""></label>
+      <label><span class="row">Grandeza B, situação 1 <output id="o_b1"></output></span><input type="range" id="b1" min="1" max="200" step="1" value="12" data-unit=""></label>
+      <label><span class="row">Grandeza A, situação 2 <output id="o_a2"></output></span><input type="range" id="a2" min="1" max="200" step="1" value="6" data-unit=""></label>
+      <p class="tip" id="tip">Pergunte-se: se uma grandeza dobrar, a outra dobra (direta) ou cai pela metade (inversa)?</p>
+    </div>
+  </section>
+
+  <section id="teoria" class="sec2">
+    <h2>Direta multiplica cruzado, inversa multiplica em linha.</h2>
+    <div class="theory">
+      <div class="card">
+        <h3>Diretamente proporcional</h3>
+        <p>As duas crescem juntas, e a razão é constante. Ex.: quilos e preço.</p><div class="f">a₁ / b₁ = a₂ / x  →  x = b₁ · a₂ / a₁</div>
+      </div>
+      <div class="card">
+        <h3>Inversamente proporcional</h3>
+        <p>Uma cresce e a outra diminui, e o produto é constante. Ex.: trabalhadores e dias de obra; velocidade e tempo.</p><div class="f">a₁ · b₁ = a₂ · x  →  x = a₁ · b₁ / a₂</div>
+      </div>
+      <div class="card">
+        <h3>Exemplo direto</h3>
+        <p>3 kg custam R$ 12. Quanto custam 5 kg?</p><div class="f">x = 12 · 5 / 3 = R$ 20</div>
+      </div>
+      <div class="card">
+        <h3>Exemplo inverso</h3>
+        <p>4 pedreiros fazem um muro em 12 dias. Quantos dias levam 6 pedreiros?</p><div class="f">x = 4 · 12 / 6 = 8 dias</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="questoes" class="sec2">
+    <div class="qhead">
+      <div>
+        <h2>Exercícios no estilo do ENEM</h2>
+        <p class="sample">Exercícios originais do FísicaLab.</p>
+      </div>
+      <div class="score"><div><b id="sOk">0</b>acertos</div><div><b id="sDone">0/0</b>respondidas</div></div>
+    </div>
+    <div class="qbar"><i id="qbar"></i></div>
+    <div id="qs"></div>
+    <button class="btn" id="resetQ">Refazer os exercícios</button>
+  </section>
+
+  <section class="others">
+    <h2>Outras aulas de matemática</h2>
+    <nav><a href="equacao-1-grau.html">Equação do 1º grau</a><a href="equacao-2-grau.html">Equação do 2º grau</a><a href="funcao-afim.html">Função do 1º grau</a><a href="inequacoes.html">Inequações</a><a href="sistemas.html">Sistemas de equações</a><a href="porcentagem.html">Porcentagem</a><a href="regra-de-tres.html" class="here">Regra de três</a><a href="juros.html">Juros simples e compostos</a></nav>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>FísicaLab · <a href="../index.html">início</a> · <a href="index.html">matemática</a></span><span>Exercícios originais, inspirados no estilo da prova.</span></div></footer>
+
+<script src="../js/comum.js"></script>
+<script src="../js/mat/regra-de-tres.js"></script>
+</body>
+</html>

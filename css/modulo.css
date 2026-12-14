@@ -70,3 +70,12 @@
 .others a:hover{background:var(--paper)}
 .others a.here{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .f small{font-family:"Inter",sans-serif;font-size:13px;color:var(--muted);margin-left:8px}
+
+/* painel de passos (aulas de matemática) */
+.steps{min-height:320px;padding:26px 28px;background:var(--bg)}
+.steps ol{margin:0;padding:0;list-style:none;counter-reset:p;display:grid;gap:10px}
+.steps li{counter-increment:p;display:grid;grid-template-columns:2em minmax(0,1fr);gap:10px;align-items:baseline}
+.steps li::before{content:counter(p);font:600 13px "Inter",sans-serif;color:var(--muted);text-align:right}
+.steps .m{font-family:"Literata",serif;font-size:clamp(19px,2.4vw,24px);overflow-x:auto;white-space:nowrap}
+.steps .c{display:block;font-size:14px;color:var(--muted);margin-top:2px;white-space:normal;font-family:"Inter",sans-serif}
+.steps li.res .m{color:var(--red);font-weight:700}

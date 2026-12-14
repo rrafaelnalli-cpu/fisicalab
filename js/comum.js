@@ -95,5 +95,26 @@ window.FL = (() => {
     paint();
   }
 
-  return {css, fmt, reduce, canvas, arrow, quiz};
+
+  // painel de passos: lines = [[conta, comentário], ...]; o último é o resultado
+  function steps(lines){
+    const box = document.getElementById('steps');
+    box.innerHTML = '<ol>' + lines.map((l, i) => `<li${i === lines.length - 1 ? ' class="res"' : ''}><div><span class="m"></span><span class="c"></span></div></li>`).join('') + '</ol>';
+    box.querySelectorAll('li').forEach((li, i) => {
+      li.querySelector('.m').textContent = lines[i][0];
+      li.querySelector('.c').textContent = lines[i][1] || '';
+    });
+  }
+  // número bonito: inteiro, fração simplificada ou decimal
+  const gcd = (a, b) => b ? gcd(b, a % b) : Math.abs(a);
+  function frac(n, d){
+    if(d < 0){ n = -n; d = -d; }
+    const g = gcd(n, d) || 1; n /= g; d /= g;
+    return d === 1 ? String(n).replace('-', '−') : (String(n).replace('-', '−') + '/' + d);
+  }
+  const num = (x, dmax = 2) => Number.isInteger(x) ? String(x).replace('-', '−') : x.toLocaleString('pt-BR', {maximumFractionDigits: dmax}).replace('-', '−');
+  const sig = (x) => (x < 0 ? '− ' : '+ ') + num(Math.abs(x));
+  function out(...els){ els.forEach(el => { const o = document.getElementById('o_' + el.id); if(o) o.textContent = num(+el.value) + (el.dataset.unit || ''); }); }
+
+  return {css, fmt, reduce, canvas, arrow, quiz, steps, frac, num, sig, out};
 })();

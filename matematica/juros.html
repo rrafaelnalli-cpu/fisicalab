@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Juros simples e compostos · FísicaLab</title>
+<meta name="description" content="Aula interativa de juros simples e compostos com gráfico comparativo e exercícios no estilo do ENEM.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Literata:opsz,wght@7..72,600;7..72,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/modulo.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../index.html">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M3 24 Q14 -6 25 24" fill="none" stroke="#c1121f" stroke-width="2.5"/><circle cx="20" cy="12" r="3.5" fill="#0b4f8a"/></svg>
+      FísicaLab
+    </a>
+    <nav class="nav">
+      <a href="../index.html#modulos">Módulos</a>
+      <a href="index.html">Matemática</a>
+      <a href="#simulador">Ferramenta</a>
+      <a href="#questoes">Exercícios</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="head">
+    <a class="crumb" href="index.html">← Matemática essencial</a>
+    <h1>Juros simples e compostos</h1>
+    <p>Nos juros simples, o dinheiro cresce sempre a mesma quantia. Nos compostos, juros rendem juros. Compare os dois no gráfico.</p>
+  </section>
+
+  <section id="simulador" class="lab">
+    <div class="stage">
+      <canvas id="cv" aria-label="Gráfico comparando montante com juros simples e compostos"></canvas>
+      <div class="read">
+        <div><span>Montante simples</span><b id="rS">–</b></div>
+        <div><span>Montante composto</span><b id="rC">–</b></div>
+        <div><span>Juros compostos</span><b id="rJ">–</b></div>
+        <div><span>Diferença</span><b id="rD">–</b></div>
+      </div>
+    </div>
+    <div class="ctrl">
+      <label><span class="row">Capital inicial <output id="o_C"></output></span><input type="range" id="C" min="100" max="10000" step="100" value="1000" data-unit=""></label>
+      <label><span class="row">Taxa ao mês <output id="o_i"></output></span><input type="range" id="i" min="0.5" max="10" step="0.5" value="2" data-unit="%"></label>
+      <label><span class="row">Tempo <output id="o_t"></output></span><input type="range" id="t" min="1" max="60" step="1" value="24" data-unit=" meses"></label>
+      <p class="tip" id="tip">Aumente o tempo: no começo as curvas quase se encostam, depois os compostos disparam.</p>
+    </div>
+  </section>
+
+  <section id="teoria" class="sec2">
+    <h2>Linear contra exponencial.</h2>
+    <div class="theory">
+      <div class="card">
+        <h3>Juros simples</h3>
+        <p>Os juros são calculados sempre sobre o capital inicial.</p><div class="f">J = C · i · t</div><div class="f">M = C · (1 + i · t)</div>
+      </div>
+      <div class="card">
+        <h3>Juros compostos</h3>
+        <p>Os juros de cada mês entram no capital do mês seguinte.</p><div class="f">M = C · (1 + i)<sup>t</sup></div><div class="f">J = M − C</div>
+      </div>
+      <div class="card">
+        <h3>Exemplo</h3>
+        <p>R$ 1000 a 10% ao mês por 2 meses:</p><div class="f">simples: 1000 · (1 + 0,1 · 2) = R$ 1200</div><div class="f">compostos: 1000 · 1,1² = R$ 1210</div>
+      </div>
+      <div class="card">
+        <h3>Atenção às unidades</h3>
+        <p>Taxa e tempo precisam estar na mesma unidade (ao mês com meses, ao ano com anos). Use a taxa na forma decimal: 2% = 0,02.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="questoes" class="sec2">
+    <div class="qhead">
+      <div>
+        <h2>Exercícios no estilo do ENEM</h2>
+        <p class="sample">Exercícios originais do FísicaLab.</p>
+      </div>
+      <div class="score"><div><b id="sOk">0</b>acertos</div><div><b id="sDone">0/0</b>respondidas</div></div>
+    </div>
+    <div class="qbar"><i id="qbar"></i></div>
+    <div id="qs"></div>
+    <button class="btn" id="resetQ">Refazer os exercícios</button>
+  </section>
+
+  <section class="others">
+    <h2>Outras aulas de matemática</h2>
+    <nav><a href="equacao-1-grau.html">Equação do 1º grau</a><a href="equacao-2-grau.html">Equação do 2º grau</a><a href="funcao-afim.html">Função do 1º grau</a><a href="inequacoes.html">Inequações</a><a href="sistemas.html">Sistemas de equações</a><a href="porcentagem.html">Porcentagem</a><a href="regra-de-tres.html">Regra de três</a><a href="juros.html" class="here">Juros simples e compostos</a></nav>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>FísicaLab · <a href="../index.html">início</a> · <a href="index.html">matemática</a></span><span>Exercícios originais, inspirados no estilo da prova.</span></div></footer>
+
+<script src="../js/comum.js"></script>
+<script src="../js/mat/juros.js"></script>
+</body>
+</html>

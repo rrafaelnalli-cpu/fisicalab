@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistemas de equações · FísicaLab</title>
+<meta name="description" content="Aula interativa de sistemas de equações do 1º grau com gráfico das retas e exercícios no estilo do ENEM.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Literata:opsz,wght@7..72,600;7..72,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/modulo.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../index.html">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M3 24 Q14 -6 25 24" fill="none" stroke="#c1121f" stroke-width="2.5"/><circle cx="20" cy="12" r="3.5" fill="#0b4f8a"/></svg>
+      FísicaLab
+    </a>
+    <nav class="nav">
+      <a href="../index.html#modulos">Módulos</a>
+      <a href="index.html">Matemática</a>
+      <a href="#simulador">Ferramenta</a>
+      <a href="#questoes">Exercícios</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="head">
+    <a class="crumb" href="index.html">← Matemática essencial</a>
+    <h1>Sistemas de equações</h1>
+    <p>Cada equação do sistema é uma reta. A solução é o ponto onde as duas se cruzam. Mexa nos coeficientes e veja o encontro mudar.</p>
+  </section>
+
+  <section id="simulador" class="lab">
+    <div class="stage">
+      <canvas id="cv" aria-label="Duas retas do sistema e o ponto de interseção"></canvas>
+      <div class="read">
+        <div><span>Equação 1</span><b id="rE1">–</b></div>
+        <div><span>Equação 2</span><b id="rE2">–</b></div>
+        <div><span>Solução (x, y)</span><b id="rS">–</b></div>
+        <div><span>Tipo de sistema</span><b id="rT">–</b></div>
+      </div>
+    </div>
+    <div class="ctrl">
+      <p class="tip" style="border:0;padding:0">Equação 1: a₁x + b₁y = c₁</p>
+      <label><span class="row">a₁ <output id="o_a1"></output></span><input type="range" id="a1" min="-5" max="5" step="1" value="1" data-unit=""></label>
+      <label><span class="row">b₁ <output id="o_b1"></output></span><input type="range" id="b1" min="-5" max="5" step="1" value="1" data-unit=""></label>
+      <label><span class="row">c₁ <output id="o_c1"></output></span><input type="range" id="c1" min="-30" max="30" step="1" value="10" data-unit=""></label>
+      <p class="tip" style="border:0;padding:0">Equação 2: a₂x + b₂y = c₂</p>
+      <label><span class="row">a₂ <output id="o_a2"></output></span><input type="range" id="a2" min="-5" max="5" step="1" value="1" data-unit=""></label>
+      <label><span class="row">b₂ <output id="o_b2"></output></span><input type="range" id="b2" min="-5" max="5" step="1" value="-1" data-unit=""></label>
+      <label><span class="row">c₂ <output id="o_c2"></output></span><input type="range" id="c2" min="-30" max="30" step="1" value="4" data-unit=""></label>
+      <p class="tip" id="tip">Deixe as duas retas com a mesma inclinação: elas ficam paralelas e o sistema não tem solução.</p>
+    </div>
+  </section>
+
+  <section id="teoria" class="sec2">
+    <h2>Dois jeitos de resolver, uma resposta.</h2>
+    <div class="theory">
+      <div class="card">
+        <h3>Método da adição</h3>
+        <p>Some (ou subtraia) as equações para sumir com uma incógnita.</p><div class="f">x + y = 10</div><div class="f">x − y = 4</div><div class="f">2x = 14  →  x = 7,  y = 3</div>
+      </div>
+      <div class="card">
+        <h3>Método da substituição</h3>
+        <p>Isole uma incógnita numa equação e troque na outra.</p><div class="f">y = 10 − x  →  x − (10 − x) = 4  →  x = 7</div>
+      </div>
+      <div class="card">
+        <h3>Os três tipos</h3>
+        <p><b>Possível e determinado</b>: retas se cruzam num ponto. <b>Impossível</b>: retas paralelas, sem solução. <b>Possível e indeterminado</b>: mesma reta, infinitas soluções.</p>
+      </div>
+      <div class="card">
+        <h3>Problemas clássicos</h3>
+        <p>Galinhas e coelhos, preços de combos, ingressos de meia e inteira: sempre duas informações sobre duas quantidades desconhecidas.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="questoes" class="sec2">
+    <div class="qhead">
+      <div>
+        <h2>Exercícios no estilo do ENEM</h2>
+        <p class="sample">Exercícios originais do FísicaLab.</p>
+      </div>
+      <div class="score"><div><b id="sOk">0</b>acertos</div><div><b id="sDone">0/0</b>respondidas</div></div>
+    </div>
+    <div class="qbar"><i id="qbar"></i></div>
+    <div id="qs"></div>
+    <button class="btn" id="resetQ">Refazer os exercícios</button>
+  </section>
+
+  <section class="others">
+    <h2>Outras aulas de matemática</h2>
+    <nav><a href="equacao-1-grau.html">Equação do 1º grau</a><a href="equacao-2-grau.html">Equação do 2º grau</a><a href="funcao-afim.html">Função do 1º grau</a><a href="inequacoes.html">Inequações</a><a href="sistemas.html" class="here">Sistemas de equações</a><a href="porcentagem.html">Porcentagem</a><a href="regra-de-tres.html">Regra de três</a><a href="juros.html">Juros simples e compostos</a></nav>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>FísicaLab · <a href="../index.html">início</a> · <a href="index.html">matemática</a></span><span>Exercícios originais, inspirados no estilo da prova.</span></div></footer>
+
+<script src="../js/comum.js"></script>
+<script src="../js/mat/sistemas.js"></script>
+</body>
+</html>

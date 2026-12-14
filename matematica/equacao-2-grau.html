@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Equação do 2º grau · FísicaLab</title>
+<meta name="description" content="Aula interativa de equação do 2º grau com Bhaskara passo a passo e exercícios no estilo do ENEM.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Literata:opsz,wght@7..72,600;7..72,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/modulo.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../index.html">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M3 24 Q14 -6 25 24" fill="none" stroke="#c1121f" stroke-width="2.5"/><circle cx="20" cy="12" r="3.5" fill="#0b4f8a"/></svg>
+      FísicaLab
+    </a>
+    <nav class="nav">
+      <a href="../index.html#modulos">Módulos</a>
+      <a href="index.html">Matemática</a>
+      <a href="#simulador">Ferramenta</a>
+      <a href="#questoes">Exercícios</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="head">
+    <a class="crumb" href="index.html">← Matemática essencial</a>
+    <h1>Equação do 2º grau</h1>
+    <p>Toda equação ax² + bx + c = 0 se resolve com a mesma receita. Escolha os coeficientes e acompanhe a fórmula de Bhaskara linha por linha.</p>
+  </section>
+
+  <section id="simulador" class="lab">
+    <div class="stage">
+      <div class="steps" id="steps" aria-live="polite"></div>
+      <div class="read">
+        <div><span>Equação</span><b id="rEq">–</b></div>
+        <div><span>Δ</span><b id="rD">–</b></div>
+        <div><span>Raízes</span><b id="rX">–</b></div>
+        <div><span>Soma · produto</span><b id="rSP">–</b></div>
+      </div>
+    </div>
+    <div class="ctrl">
+      <label><span class="row">a <output id="o_a"></output></span><input type="range" id="a" min="-5" max="5" step="1" value="1" data-unit=""></label>
+      <label><span class="row">b <output id="o_b"></output></span><input type="range" id="b" min="-12" max="12" step="1" value="-5" data-unit=""></label>
+      <label><span class="row">c <output id="o_c"></output></span><input type="range" id="c" min="-20" max="20" step="1" value="6" data-unit=""></label>
+      <p class="tip" id="tip">Tente deixar b = 0 ou c = 0: são os casos incompletos, que dá para resolver sem Bhaskara.</p>
+    </div>
+  </section>
+
+  <section id="teoria" class="sec2">
+    <h2>Uma fórmula resolve todas.</h2>
+    <div class="theory">
+      <div class="card">
+        <h3>Bhaskara</h3>
+        <div class="f">Δ = b² − 4ac</div><div class="f">x = (−b ± √Δ) / 2a</div><p>Δ &gt; 0: duas raízes diferentes. Δ = 0: duas iguais. Δ &lt; 0: nenhuma real.</p>
+      </div>
+      <div class="card">
+        <h3>Soma e produto</h3>
+        <p>Com a = 1, procure dois números que somam −b e multiplicam c.</p><div class="f">x₁ + x₂ = −b/a   x₁ · x₂ = c/a</div><p>x² − 5x + 6 = 0: soma 5 e produto 6 → 2 e 3.</p>
+      </div>
+      <div class="card">
+        <h3>Incompletas: c = 0</h3>
+        <p>Coloque x em evidência.</p><div class="f">x² − 3x = 0  →  x(x − 3) = 0  →  x = 0 ou x = 3</div>
+      </div>
+      <div class="card">
+        <h3>Incompletas: b = 0</h3>
+        <p>Isole o x² e tire a raiz, lembrando do ±.</p><div class="f">x² − 9 = 0  →  x² = 9  →  x = ±3</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="questoes" class="sec2">
+    <div class="qhead">
+      <div>
+        <h2>Exercícios no estilo do ENEM</h2>
+        <p class="sample">Exercícios originais do FísicaLab.</p>
+      </div>
+      <div class="score"><div><b id="sOk">0</b>acertos</div><div><b id="sDone">0/0</b>respondidas</div></div>
+    </div>
+    <div class="qbar"><i id="qbar"></i></div>
+    <div id="qs"></div>
+    <button class="btn" id="resetQ">Refazer os exercícios</button>
+  </section>
+
+  <section class="others">
+    <h2>Outras aulas de matemática</h2>
+    <nav><a href="equacao-1-grau.html">Equação do 1º grau</a><a href="equacao-2-grau.html" class="here">Equação do 2º grau</a><a href="funcao-afim.html">Função do 1º grau</a><a href="inequacoes.html">Inequações</a><a href="sistemas.html">Sistemas de equações</a><a href="porcentagem.html">Porcentagem</a><a href="regra-de-tres.html">Regra de três</a><a href="juros.html">Juros simples e compostos</a></nav>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>FísicaLab · <a href="../index.html">início</a> · <a href="index.html">matemática</a></span><span>Exercícios originais, inspirados no estilo da prova.</span></div></footer>
+
+<script src="../js/comum.js"></script>
+<script src="../js/mat/equacao-2-grau.js"></script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Equação do 1º grau · FísicaLab</title>
+<meta name="description" content="Aula interativa de equação do 1º grau com resolução passo a passo e exercícios no estilo do ENEM.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Literata:opsz,wght@7..72,600;7..72,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/modulo.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../index.html">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M3 24 Q14 -6 25 24" fill="none" stroke="#c1121f" stroke-width="2.5"/><circle cx="20" cy="12" r="3.5" fill="#0b4f8a"/></svg>
+      FísicaLab
+    </a>
+    <nav class="nav">
+      <a href="../index.html#modulos">Módulos</a>
+      <a href="index.html">Matemática</a>
+      <a href="#simulador">Ferramenta</a>
+      <a href="#questoes">Exercícios</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="head">
+    <a class="crumb" href="index.html">← Matemática essencial</a>
+    <h1>Equação do 1º grau</h1>
+    <p>Uma equação é uma balança em equilíbrio: o que você faz de um lado, faz do outro. Escolha os números e veja cada passo para isolar o x.</p>
+  </section>
+
+  <section id="simulador" class="lab">
+    <div class="stage">
+      <div class="steps" id="steps" aria-live="polite"></div>
+      <div class="read">
+        <div><span>Equação</span><b id="rEq">–</b></div>
+        <div><span>Solução</span><b id="rX">–</b></div>
+        <div><span>Verificação</span><b id="rChk">–</b></div>
+        <div><span>Tipo de x</span><b id="rT">–</b></div>
+      </div>
+    </div>
+    <div class="ctrl">
+      <label><span class="row">a (número que multiplica x) <output id="o_a"></output></span><input type="range" id="a" min="-10" max="10" step="1" value="3" data-unit=""></label>
+      <label><span class="row">b <output id="o_b"></output></span><input type="range" id="b" min="-20" max="20" step="1" value="5" data-unit=""></label>
+      <label><span class="row">c (lado direito) <output id="o_c"></output></span><input type="range" id="c" min="-30" max="30" step="1" value="20" data-unit=""></label>
+      <p class="tip" id="tip">Equação no formato a·x + b = c. Se a = 0, não é mais uma equação do 1º grau.</p>
+    </div>
+  </section>
+
+  <section id="teoria" class="sec2">
+    <h2>Isolar o x é desfazer as contas na ordem contrária.</h2>
+    <div class="theory">
+      <div class="card">
+        <h3>A ideia</h3>
+        <p>Para tirar um número de um lado, faça a operação inversa dos dois lados: soma vira subtração, multiplicação vira divisão.</p><div class="f">a x + b = c  →  x = (c − b) / a</div>
+      </div>
+      <div class="card">
+        <h3>Exemplo resolvido</h3>
+        <div class="f">3x + 5 = 20</div><div class="f">3x = 20 − 5 = 15</div><div class="f">x = 15 / 3 = 5</div><p>Conferindo: 3 · 5 + 5 = 20. ✔</p>
+      </div>
+      <div class="card">
+        <h3>Com parênteses</h3>
+        <p>Primeiro aplique a distributiva, depois junte os termos com x de um lado e os números do outro.</p><div class="f">2(x + 4) = x + 11  →  2x + 8 = x + 11  →  x = 3</div>
+      </div>
+      <div class="card">
+        <h3>Problemas em texto</h3>
+        <p>Chame de x o que a pergunta quer, escreva a frase como conta e resolva. "O triplo de um número mais 4 dá 25" vira 3x + 4 = 25.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="questoes" class="sec2">
+    <div class="qhead">
+      <div>
+        <h2>Exercícios no estilo do ENEM</h2>
+        <p class="sample">Exercícios originais do FísicaLab.</p>
+      </div>
+      <div class="score"><div><b id="sOk">0</b>acertos</div><div><b id="sDone">0/0</b>respondidas</div></div>
+    </div>
+    <div class="qbar"><i id="qbar"></i></div>
+    <div id="qs"></div>
+    <button class="btn" id="resetQ">Refazer os exercícios</button>
+  </section>
+
+  <section class="others">
+    <h2>Outras aulas de matemática</h2>
+    <nav><a href="equacao-1-grau.html" class="here">Equação do 1º grau</a><a href="equacao-2-grau.html">Equação do 2º grau</a><a href="funcao-afim.html">Função do 1º grau</a><a href="inequacoes.html">Inequações</a><a href="sistemas.html">Sistemas de equações</a><a href="porcentagem.html">Porcentagem</a><a href="regra-de-tres.html">Regra de três</a><a href="juros.html">Juros simples e compostos</a></nav>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>FísicaLab · <a href="../index.html">início</a> · <a href="index.html">matemática</a></span><span>Exercícios originais, inspirados no estilo da prova.</span></div></footer>
+
+<script src="../js/comum.js"></script>
+<script src="../js/mat/equacao-1-grau.js"></script>
+</body>
+</html>

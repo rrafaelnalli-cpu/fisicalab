@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Função do 1º grau · FísicaLab</title>
+<meta name="description" content="Aula interativa de função do 1º grau (função afim) com gráfico, zero da função e exercícios no estilo do ENEM.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Literata:opsz,wght@7..72,600;7..72,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/modulo.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../index.html">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M3 24 Q14 -6 25 24" fill="none" stroke="#c1121f" stroke-width="2.5"/><circle cx="20" cy="12" r="3.5" fill="#0b4f8a"/></svg>
+      FísicaLab
+    </a>
+    <nav class="nav">
+      <a href="../index.html#modulos">Módulos</a>
+      <a href="index.html">Matemática</a>
+      <a href="#simulador">Ferramenta</a>
+      <a href="#questoes">Exercícios</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="head">
+    <a class="crumb" href="index.html">← Matemática essencial</a>
+    <h1>Função do 1º grau</h1>
+    <p>A função f(x) = ax + b desenha sempre uma reta. O a diz a inclinação e o b diz onde ela corta o eixo y.</p>
+  </section>
+
+  <section id="simulador" class="lab">
+    <div class="stage">
+      <canvas id="cv" aria-label="Gráfico da reta da função do 1º grau"></canvas>
+      <div class="read">
+        <div><span>Função</span><b id="rF">–</b></div>
+        <div><span>Zero (raiz)</span><b id="rZ">–</b></div>
+        <div><span>Corta o eixo y em</span><b id="rI">–</b></div>
+        <div><span>Comportamento</span><b id="rC">–</b></div>
+      </div>
+    </div>
+    <div class="ctrl">
+      <label><span class="row">a (coeficiente angular) <output id="o_a"></output></span><input type="range" id="a" min="-5" max="5" step="0.5" value="2" data-unit=""></label>
+      <label><span class="row">b (coeficiente linear) <output id="o_b"></output></span><input type="range" id="b" min="-8" max="8" step="1" value="-4" data-unit=""></label>
+      <label><span class="row">Calcular f(x) para x = <output id="o_x0"></output></span><input type="range" id="x0" min="-8" max="8" step="1" value="3" data-unit=""></label>
+      <p class="tip" id="tip">a positivo: a reta sobe. a negativo: a reta desce. a = 0: função constante.</p>
+    </div>
+  </section>
+
+  <section id="teoria" class="sec2">
+    <h2>Uma reta, dois números.</h2>
+    <div class="theory">
+      <div class="card">
+        <h3>Forma geral</h3>
+        <div class="f">f(x) = a x + b</div><p><b>a</b>: quanto y muda quando x aumenta 1. <b>b</b>: valor de f quando x = 0.</p>
+      </div>
+      <div class="card">
+        <h3>Zero da função</h3>
+        <p>É o x em que a reta corta o eixo x, ou seja, f(x) = 0.</p><div class="f">a x + b = 0  →  x = −b / a</div>
+      </div>
+      <div class="card">
+        <h3>Achar a reta por dois pontos</h3>
+        <p>Com (x₁, y₁) e (x₂, y₂):</p><div class="f">a = (y₂ − y₁) / (x₂ − x₁)</div><p>Depois substitua um ponto para achar b.</p>
+      </div>
+      <div class="card">
+        <h3>No ENEM</h3>
+        <p>Aparece como tarifa fixa mais valor por unidade: táxi, conta de celular, aluguel de carro. A parte fixa é o b, o valor por unidade é o a.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="questoes" class="sec2">
+    <div class="qhead">
+      <div>
+        <h2>Exercícios no estilo do ENEM</h2>
+        <p class="sample">Exercícios originais do FísicaLab.</p>
+      </div>
+      <div class="score"><div><b id="sOk">0</b>acertos</div><div><b id="sDone">0/0</b>respondidas</div></div>
+    </div>
+    <div class="qbar"><i id="qbar"></i></div>
+    <div id="qs"></div>
+    <button class="btn" id="resetQ">Refazer os exercícios</button>
+  </section>
+
+  <section class="others">
+    <h2>Outras aulas de matemática</h2>
+    <nav><a href="equacao-1-grau.html">Equação do 1º grau</a><a href="equacao-2-grau.html">Equação do 2º grau</a><a href="funcao-afim.html" class="here">Função do 1º grau</a><a href="inequacoes.html">Inequações</a><a href="sistemas.html">Sistemas de equações</a><a href="porcentagem.html">Porcentagem</a><a href="regra-de-tres.html">Regra de três</a><a href="juros.html">Juros simples e compostos</a></nav>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>FísicaLab · <a href="../index.html">início</a> · <a href="index.html">matemática</a></span><span>Exercícios originais, inspirados no estilo da prova.</span></div></footer>
+
+<script src="../js/comum.js"></script>
+<script src="../js/mat/funcao-afim.js"></script>
+</body>
+</html>
