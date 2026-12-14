@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Óptica · FísicaLab</title>
+<meta name="description" content="Simulador de reflexão e refração da luz com a lei de Snell e reflexão total, com questões no estilo do ENEM.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Literata:opsz,wght@7..72,600;7..72,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/modulo.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../index.html">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M3 24 Q14 -6 25 24" fill="none" stroke="#c1121f" stroke-width="2.5"/><circle cx="20" cy="12" r="3.5" fill="#0b4f8a"/></svg>
+      FísicaLab
+    </a>
+    <nav class="nav">
+      <a href="#simulador">Simulador</a>
+      <a href="#teoria">Teoria</a>
+      <a href="#questoes">Questões</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="head">
+    <a class="crumb" href="../index.html#modulos">← todos os módulos</a>
+    <h1>Óptica</h1>
+    <p>Quando a luz muda de meio, ela muda de velocidade e entorta. Mude o ângulo e os materiais e veja a refração e a reflexão total acontecerem.</p>
+  </section>
+
+  <section id="simulador" class="lab">
+    <div class="stage">
+      <canvas id="cv" aria-label="Raio de luz refletindo e refratando entre dois meios"></canvas>
+      <div class="read">
+        <div><span>Ângulo de incidência</span><b id="rI">–</b></div>
+        <div><span>Ângulo de refração</span><b id="rR">–</b></div>
+        <div><span>Ângulo limite</span><b id="rL">–</b></div>
+        <div><span>Velocidade no meio 2</span><b id="rV">–</b></div>
+      </div>
+    </div>
+    <div class="ctrl">
+      <label><span class="row">Ângulo de incidência <output id="o_ang"></output></span><input type="range" id="ang" min="0" max="89" step="1" value="40" data-unit="°"></label>
+      <label>Meio de cima (de onde a luz vem)<select id="n1"><option value="1">Ar (n = 1,00)</option><option value="1.33">Água (n = 1,33)</option><option value="1.5">Vidro (n = 1,50)</option><option value="2.42">Diamante (n = 2,42)</option></select></label>
+      <label>Meio de baixo<select id="n2"><option value="1">Ar (n = 1,00)</option><option value="1.33" selected>Água (n = 1,33)</option><option value="1.5">Vidro (n = 1,50)</option><option value="2.42">Diamante (n = 2,42)</option></select></label>
+      <p class="tip" id="tip">Coloque vidro em cima e ar embaixo, e aumente o ângulo: a partir de um ponto a luz não sai mais.</p>
+    </div>
+  </section>
+
+  <section id="teoria" class="sec2">
+    <h2>A luz escolhe o caminho mais rápido.</h2>
+    <div class="theory">
+      <div class="card">
+        <h3>Reflexão</h3>
+        <p>O raio volta para o mesmo meio. O ângulo de reflexão é igual ao de incidência, ambos medidos a partir da normal (a linha tracejada).</p><div class="f">θ<sub>refletido</sub> = θ<sub>incidente</sub></div>
+      </div>
+      <div class="card">
+        <h3>Índice de refração</h3>
+        <p>Diz quantas vezes a luz é mais lenta no meio do que no vácuo.</p><div class="f">n = c / v <small>(c = 3 × 10⁸ m/s)</small></div>
+      </div>
+      <div class="card">
+        <h3>Lei de Snell</h3>
+        <p>Ao entrar num meio de n maior, a luz se aproxima da normal. Ao sair para n menor, se afasta.</p><div class="f">n₁ · sen θ₁ = n₂ · sen θ₂</div>
+      </div>
+      <div class="card">
+        <h3>Reflexão total</h3>
+        <p>Só acontece quando a luz vai do meio <b>mais</b> refringente para o <b>menos</b> refringente, com ângulo maior que o ângulo limite. É o princípio da fibra óptica e do brilho do diamante.</p><div class="f">sen L = n<sub>menor</sub> / n<sub>maior</sub></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="questoes" class="sec2">
+    <div class="qhead">
+      <div>
+        <h2>Questões no estilo do ENEM</h2>
+        <p class="sample">Questões originais do FísicaLab.</p>
+      </div>
+      <div class="score"><div><b id="sOk">0</b>acertos</div><div><b id="sDone">0/0</b>respondidas</div></div>
+    </div>
+    <div class="qbar"><i id="qbar"></i></div>
+    <div id="qs"></div>
+    <button class="btn" id="resetQ">Refazer as questões</button>
+  </section>
+
+  <section class="others">
+    <h2>Outros módulos</h2>
+    <nav><a href="lancamento-obliquo.html">Lançamento oblíquo</a><a href="circuitos.html">Circuitos elétricos</a><a href="ondas.html">Ondas</a><a href="optica.html" class="here">Óptica</a><a href="trigonometria.html">Trigonometria</a><a href="mhs.html">Movimento harmônico</a></nav>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>FísicaLab · <a href="../index.html">início</a></span><span>Questões originais, inspiradas no estilo da prova.</span></div></footer>
+
+<script src="../js/comum.js"></script>
+<script src="../js/optica.js"></script>
+</body>
+</html>

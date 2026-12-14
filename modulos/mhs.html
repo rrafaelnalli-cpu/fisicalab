@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Movimento harmônico simples · FísicaLab</title>
+<meta name="description" content="Simulador de massa-mola com período, energia cinética e potencial, com questões no estilo do ENEM.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Literata:opsz,wght@7..72,600;7..72,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/modulo.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../index.html">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M3 24 Q14 -6 25 24" fill="none" stroke="#c1121f" stroke-width="2.5"/><circle cx="20" cy="12" r="3.5" fill="#0b4f8a"/></svg>
+      FísicaLab
+    </a>
+    <nav class="nav">
+      <a href="#simulador">Simulador</a>
+      <a href="#teoria">Teoria</a>
+      <a href="#questoes">Questões</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="head">
+    <a class="crumb" href="../index.html#modulos">← todos os módulos</a>
+    <h1>Movimento harmônico simples</h1>
+    <p>Uma massa presa a uma mola vai e volta sem parar. Mude a massa, a mola e a amplitude e veja o período e a energia mudarem.</p>
+  </section>
+
+  <section id="simulador" class="lab">
+    <div class="stage">
+      <canvas id="cv" aria-label="Massa presa a uma mola oscilando, com gráfico e barras de energia"></canvas>
+      <div class="read">
+        <div><span>Período T</span><b id="rT">–</b></div>
+        <div><span>Frequência f</span><b id="rF">–</b></div>
+        <div><span>Velocidade máxima</span><b id="rV">–</b></div>
+        <div><span>Energia mecânica</span><b id="rE">–</b></div>
+      </div>
+    </div>
+    <div class="ctrl">
+      <label><span class="row">Massa <output id="o_m"></output></span><input type="range" id="m" min="0.1" max="5" step="0.1" value="1" data-unit=" kg"></label>
+      <label><span class="row">Constante da mola <output id="o_k"></output></span><input type="range" id="k" min="10" max="400" step="10" value="100" data-unit=" N/m"></label>
+      <label><span class="row">Amplitude <output id="o_A"></output></span><input type="range" id="A" min="0.1" max="1" step="0.05" value="0.5" data-unit=" m"></label>
+      <div class="btns"><button class="btn red" id="play">Pausar</button><button class="btn" id="reset">Recomeçar</button></div>
+      <p class="tip" id="tip">Aumente a amplitude: o período não muda! Só a massa e a mola mudam o período.</p>
+    </div>
+  </section>
+
+  <section id="teoria" class="sec2">
+    <h2>A força da mola sempre puxa de volta para o centro.</h2>
+    <div class="theory">
+      <div class="card">
+        <h3>Força restauradora</h3>
+        <p>A mola puxa a massa de volta para a posição de equilíbrio, com força proporcional ao deslocamento.</p><div class="f">F = −k · x</div>
+      </div>
+      <div class="card">
+        <h3>Período e frequência</h3>
+        <p>Massa maior oscila mais devagar; mola mais dura oscila mais rápido. A amplitude não entra na conta.</p><div class="f">T = 2π √(m / k)</div><div class="f">f = 1 / T</div>
+      </div>
+      <div class="card">
+        <h3>Energia</h3>
+        <p>No centro, toda a energia é cinética e a velocidade é máxima. Nas pontas, a velocidade é zero e toda a energia é potencial elástica.</p><div class="f">E = k · A² / 2</div><div class="f">v<sub>máx</sub> = A · √(k / m)</div>
+      </div>
+      <div class="card">
+        <h3>Pêndulo simples</h3>
+        <p>Para pequenas oscilações, o pêndulo também faz MHS, e o período não depende da massa.</p><div class="f">T = 2π √(L / g)</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="questoes" class="sec2">
+    <div class="qhead">
+      <div>
+        <h2>Questões no estilo do ENEM</h2>
+        <p class="sample">Questões originais do FísicaLab. Use g = 10 m/s² e π ≈ 3,14.</p>
+      </div>
+      <div class="score"><div><b id="sOk">0</b>acertos</div><div><b id="sDone">0/0</b>respondidas</div></div>
+    </div>
+    <div class="qbar"><i id="qbar"></i></div>
+    <div id="qs"></div>
+    <button class="btn" id="resetQ">Refazer as questões</button>
+  </section>
+
+  <section class="others">
+    <h2>Outros módulos</h2>
+    <nav><a href="lancamento-obliquo.html">Lançamento oblíquo</a><a href="circuitos.html">Circuitos elétricos</a><a href="ondas.html">Ondas</a><a href="optica.html">Óptica</a><a href="trigonometria.html">Trigonometria</a><a href="mhs.html" class="here">Movimento harmônico</a></nav>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>FísicaLab · <a href="../index.html">início</a></span><span>Questões originais, inspiradas no estilo da prova.</span></div></footer>
+
+<script src="../js/comum.js"></script>
+<script src="../js/mhs.js"></script>
+</body>
+</html>

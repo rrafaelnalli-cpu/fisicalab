@@ -3,15 +3,15 @@
   const MODS = [
     {t:"Lançamento oblíquo", d:"Ângulo, alcance, altura máxima e tempo de voo.", url:"modulos/lancamento-obliquo.html", on:true,
      svg:'<path d="M10 80 Q120 -20 230 80" fill="none" stroke="var(--red)" stroke-width="3"/><circle cx="175" cy="38" r="7" fill="var(--blue)"/><line x1="0" y1="80" x2="260" y2="80" stroke="var(--muted)"/>'},
-    {t:"Circuitos elétricos", d:"Lei de Ohm, resistores em série e em paralelo.",
+    {t:"Circuitos elétricos", url:"modulos/circuitos.html", on:true, d:"Lei de Ohm, resistores em série e em paralelo.",
      svg:'<rect x="40" y="15" width="180" height="60" fill="none" stroke="var(--muted)" stroke-width="2"/><path d="M100 15 l6 -8 l8 16 l8 -16 l8 16 l8 -16 l6 8" fill="var(--bg)" stroke="var(--red)" stroke-width="2.5"/><line x1="36" y1="38" x2="44" y2="38" stroke="var(--blue)" stroke-width="3"/><line x1="32" y1="52" x2="48" y2="52" stroke="var(--blue)" stroke-width="3"/>'},
-    {t:"Ondas", d:"Frequência, comprimento de onda e velocidade.",
+    {t:"Ondas", url:"modulos/ondas.html", on:true, d:"Frequência, comprimento de onda e velocidade.",
      svg:'<path d="M0 45 C20 5 40 5 60 45 S100 85 120 45 S160 5 180 45 S220 85 240 45 S280 5 300 45" fill="none" stroke="var(--blue)" stroke-width="3"/><line x1="0" y1="45" x2="260" y2="45" stroke="var(--muted)" stroke-dasharray="4 4"/>'},
-    {t:"Óptica", d:"Reflexão, refração e lentes.",
+    {t:"Óptica", url:"modulos/optica.html", on:true, d:"Reflexão, refração e lentes.",
      svg:'<line x1="0" y1="50" x2="260" y2="50" stroke="var(--muted)"/><path d="M40 10 L130 50 L210 80" fill="none" stroke="var(--red)" stroke-width="3"/><rect x="0" y="50" width="260" height="40" fill="var(--blue)" opacity=".12"/>'},
-    {t:"Trigonometria", d:"Seno, cosseno e tangente no círculo unitário.",
+    {t:"Trigonometria", url:"modulos/trigonometria.html", on:true, d:"Seno, cosseno e tangente no círculo unitário.",
      svg:'<circle cx="130" cy="45" r="38" fill="none" stroke="var(--muted)" stroke-width="2"/><line x1="130" y1="45" x2="158" y2="20" stroke="var(--red)" stroke-width="3"/><line x1="158" y1="20" x2="158" y2="45" stroke="var(--blue)" stroke-width="3"/>'},
-    {t:"Movimento harmônico", d:"Molas, pêndulos e energia que vai e volta.",
+    {t:"Movimento harmônico", url:"modulos/mhs.html", on:true, d:"Molas, pêndulos e energia que vai e volta.",
      svg:'<path d="M20 45 l10 -14 l10 28 l10 -28 l10 28 l10 -28 l10 28 l10 -14" fill="none" stroke="var(--muted)" stroke-width="2.5"/><rect x="100" y="25" width="44" height="40" rx="4" fill="var(--blue)"/><line x1="0" y1="66" x2="260" y2="66" stroke="var(--muted)"/>'}
   ];
   document.getElementById('mods').innerHTML = MODS.map(m => {

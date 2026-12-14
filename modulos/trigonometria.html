@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trigonometria · FísicaLab</title>
+<meta name="description" content="Círculo trigonométrico interativo com seno, cosseno e tangente, com questões no estilo do ENEM.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Literata:opsz,wght@7..72,600;7..72,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/modulo.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../index.html">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M3 24 Q14 -6 25 24" fill="none" stroke="#c1121f" stroke-width="2.5"/><circle cx="20" cy="12" r="3.5" fill="#0b4f8a"/></svg>
+      FísicaLab
+    </a>
+    <nav class="nav">
+      <a href="#simulador">Simulador</a>
+      <a href="#teoria">Teoria</a>
+      <a href="#questoes">Questões</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="head">
+    <a class="crumb" href="../index.html#modulos">← todos os módulos</a>
+    <h1>Trigonometria</h1>
+    <p>Seno e cosseno são só as coordenadas de um ponto girando num círculo de raio 1. Arraste o ponto ou use o controle e veja os valores.</p>
+  </section>
+
+  <section id="simulador" class="lab">
+    <div class="stage">
+      <canvas id="cv" aria-label="Círculo trigonométrico com seno, cosseno e tangente"></canvas>
+      <div class="read">
+        <div><span>Ângulo</span><b id="rA">–</b></div>
+        <div><span>sen θ</span><b id="rS">–</b></div>
+        <div><span>cos θ</span><b id="rC">–</b></div>
+        <div><span>tg θ</span><b id="rT">–</b></div>
+      </div>
+    </div>
+    <div class="ctrl">
+      <label><span class="row">Ângulo θ <output id="o_ang"></output></span><input type="range" id="ang" min="0" max="360" step="1" value="30" data-unit="°"></label>
+      <div class="btns"><button class="btn" data-a="30">30°</button><button class="btn" data-a="45">45°</button><button class="btn" data-a="60">60°</button></div>
+      <label class="chk"><input type="checkbox" id="tan" checked> mostrar tangente</label>
+      <label class="chk"><input type="checkbox" id="graph" checked> mostrar gráfico do seno</label>
+      <p class="tip" id="tip">Dica: você também pode arrastar o ponto azul direto no círculo.</p>
+    </div>
+  </section>
+
+  <section id="teoria" class="sec2">
+    <h2>No triângulo retângulo e no círculo, é a mesma ideia.</h2>
+    <div class="theory">
+      <div class="card">
+        <h3>No triângulo retângulo</h3>
+        <p>Para um ângulo agudo θ:</p><div class="f">sen θ = cateto oposto / hipotenusa</div><div class="f">cos θ = cateto adjacente / hipotenusa</div><div class="f">tg θ = oposto / adjacente = sen θ / cos θ</div>
+      </div>
+      <div class="card">
+        <h3>Ângulos notáveis</h3>
+        <div class="f">sen 30° = 1/2 · cos 30° = √3/2</div><div class="f">sen 45° = cos 45° = √2/2</div><div class="f">sen 60° = √3/2 · cos 60° = 1/2</div>
+      </div>
+      <div class="card">
+        <h3>Relação fundamental</h3>
+        <p>Como o ponto está num círculo de raio 1, pelo teorema de Pitágoras:</p><div class="f">sen²θ + cos²θ = 1</div>
+      </div>
+      <div class="card">
+        <h3>Quadrantes e radianos</h3>
+        <p>O seno é positivo no 1º e 2º quadrantes; o cosseno, no 1º e 4º. Uma volta completa tem 360° = 2π rad.</p><div class="f">π rad = 180°</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="questoes" class="sec2">
+    <div class="qhead">
+      <div>
+        <h2>Questões no estilo do ENEM</h2>
+        <p class="sample">Questões originais do FísicaLab.</p>
+      </div>
+      <div class="score"><div><b id="sOk">0</b>acertos</div><div><b id="sDone">0/0</b>respondidas</div></div>
+    </div>
+    <div class="qbar"><i id="qbar"></i></div>
+    <div id="qs"></div>
+    <button class="btn" id="resetQ">Refazer as questões</button>
+  </section>
+
+  <section class="others">
+    <h2>Outros módulos</h2>
+    <nav><a href="lancamento-obliquo.html">Lançamento oblíquo</a><a href="circuitos.html">Circuitos elétricos</a><a href="ondas.html">Ondas</a><a href="optica.html">Óptica</a><a href="trigonometria.html" class="here">Trigonometria</a><a href="mhs.html">Movimento harmônico</a></nav>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>FísicaLab · <a href="../index.html">início</a></span><span>Questões originais, inspiradas no estilo da prova.</span></div></footer>
+
+<script src="../js/comum.js"></script>
+<script src="../js/trigonometria.js"></script>
+</body>
+</html>

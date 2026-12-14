@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Circuitos elétricos · FísicaLab</title>
+<meta name="description" content="Simulador de circuitos com resistores em série e em paralelo, lei de Ohm e potência, com questões no estilo do ENEM.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Literata:opsz,wght@7..72,600;7..72,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/modulo.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../index.html">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M3 24 Q14 -6 25 24" fill="none" stroke="#c1121f" stroke-width="2.5"/><circle cx="20" cy="12" r="3.5" fill="#0b4f8a"/></svg>
+      FísicaLab
+    </a>
+    <nav class="nav">
+      <a href="#simulador">Simulador</a>
+      <a href="#teoria">Teoria</a>
+      <a href="#questoes">Questões</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="head">
+    <a class="crumb" href="../index.html#modulos">← todos os módulos</a>
+    <h1>Circuitos elétricos</h1>
+    <p>A bateria empurra as cargas, os resistores dificultam a passagem. Troque a ligação entre série e paralelo e veja a corrente mudar na hora.</p>
+  </section>
+
+  <section id="simulador" class="lab">
+    <div class="stage">
+      <canvas id="cv" aria-label="Circuito com bateria e dois resistores mostrando a corrente"></canvas>
+      <div class="read">
+        <div><span>Resistência equivalente</span><b id="rReq">–</b></div>
+        <div><span>Corrente total</span><b id="rI">–</b></div>
+        <div><span>Potência total</span><b id="rP">–</b></div>
+        <div><span>Tensão em R₁ · R₂</span><b id="rU">–</b></div>
+      </div>
+    </div>
+    <div class="ctrl">
+      <div class="seg" role="group" aria-label="Tipo de ligação"><button id="serie" class="on">Série</button><button id="paralelo">Paralelo</button></div>
+      <label><span class="row">Tensão da bateria <output id="o_V"></output></span><input type="range" id="V" min="1" max="24" step="1" value="12" data-unit=" V"></label>
+      <label><span class="row">Resistor R₁ <output id="o_R1"></output></span><input type="range" id="R1" min="1" max="100" step="1" value="20" data-unit=" Ω"></label>
+      <label><span class="row">Resistor R₂ <output id="o_R2"></output></span><input type="range" id="R2" min="1" max="100" step="1" value="40" data-unit=" Ω"></label>
+      <p class="tip" id="tip">Em série a corrente é a mesma nos dois resistores. Troque para paralelo e compare.</p>
+    </div>
+  </section>
+
+  <section id="teoria" class="sec2">
+    <h2>Tudo começa na lei de Ohm.</h2>
+    <div class="theory">
+      <div class="card">
+        <h3>Lei de Ohm</h3>
+        <p>A corrente é a tensão dividida pela resistência. Mais resistência, menos corrente.</p><div class="f">U = R · i</div>
+      </div>
+      <div class="card">
+        <h3>Potência elétrica</h3>
+        <p>É a energia por segundo. Um chuveiro de 5500 W gasta muito mais que uma lâmpada de 10 W.</p><div class="f">P = U · i = R · i² = U² / R</div><div class="f">E = P · Δt <small>(kWh = kW × h)</small></div>
+      </div>
+      <div class="card">
+        <h3>Em série</h3>
+        <p>Um caminho só: a corrente é a mesma em todos, e as tensões se somam.</p><div class="f">R<sub>eq</sub> = R₁ + R₂</div>
+      </div>
+      <div class="card">
+        <h3>Em paralelo</h3>
+        <p>Vários caminhos: a tensão é a mesma em todos, e as correntes se somam. A resistência equivalente fica menor que a menor delas.</p><div class="f">1/R<sub>eq</sub> = 1/R₁ + 1/R₂</div><p>Para dois resistores: R<sub>eq</sub> = R₁·R₂ / (R₁ + R₂).</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="questoes" class="sec2">
+    <div class="qhead">
+      <div>
+        <h2>Questões no estilo do ENEM</h2>
+        <p class="sample">Questões originais do FísicaLab.</p>
+      </div>
+      <div class="score"><div><b id="sOk">0</b>acertos</div><div><b id="sDone">0/0</b>respondidas</div></div>
+    </div>
+    <div class="qbar"><i id="qbar"></i></div>
+    <div id="qs"></div>
+    <button class="btn" id="resetQ">Refazer as questões</button>
+  </section>
+
+  <section class="others">
+    <h2>Outros módulos</h2>
+    <nav><a href="lancamento-obliquo.html">Lançamento oblíquo</a><a href="circuitos.html" class="here">Circuitos elétricos</a><a href="ondas.html">Ondas</a><a href="optica.html">Óptica</a><a href="trigonometria.html">Trigonometria</a><a href="mhs.html">Movimento harmônico</a></nav>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>FísicaLab · <a href="../index.html">início</a></span><span>Questões originais, inspiradas no estilo da prova.</span></div></footer>
+
+<script src="../js/comum.js"></script>
+<script src="../js/circuitos.js"></script>
+</body>
+</html>
