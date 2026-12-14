@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cinemática · FísicaLab</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<meta name="description" content="Simulador de movimento uniforme e uniformemente variado com gráficos de posição e velocidade, com questões no estilo do ENEM.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Literata:opsz,wght@7..72,600;7..72,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/modulo.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../index.html">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M3 24 Q14 -6 25 24" fill="none" stroke="#c1121f" stroke-width="2.5"/><circle cx="20" cy="12" r="3.5" fill="#0b4f8a"/></svg>
+      FísicaLab
+    </a>
+    <nav class="nav">
+      <a href="../index.html#modulos">Módulos</a>
+      <a href="../matematica/index.html">Matemática</a>
+      <a href="#simulador">Simulador</a>
+      <a href="#teoria">Teoria</a>
+      <a href="#questoes">Questões</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="head">
+    <a class="crumb" href="../index.html#modulos">← todos os módulos</a>
+    <h1>Cinemática</h1>
+    <p>Um carro numa pista e dois gráficos que se desenham juntos. Mude a velocidade e a aceleração e veja a diferença entre MRU e MRUV.</p>
+  </section>
+
+  <section id="simulador" class="lab">
+    <div class="stage">
+      <canvas id="cv" aria-label="Carro em movimento com gráficos de posição e velocidade pelo tempo"></canvas>
+      <div class="read">
+        <div><span>Posição s</span><b id="rS">–</b></div>
+        <div><span>Velocidade v</span><b id="rV">–</b></div>
+        <div><span>Tempo t</span><b id="rT">–</b></div>
+        <div><span>Tipo de movimento</span><b id="rM">–</b></div>
+      </div>
+    </div>
+    <div class="ctrl">
+      <label><span class="row">Posição inicial s₀ <output id="o_s0"></output></span><input type="range" id="s0" min="0" max="50" step="5" value="0" data-unit=" m"></label>
+      <label><span class="row">Velocidade inicial v₀ <output id="o_v0"></output></span><input type="range" id="v0" min="-10" max="20" step="1" value="4" data-unit=" m/s"></label>
+      <label><span class="row">Aceleração a <output id="o_a"></output></span><input type="range" id="a" min="-5" max="5" step="0.5" value="1" data-unit=" m/s²"></label>
+      <div class="btns"><button class="btn red" id="go">Andar</button><button class="btn" id="reset">Recomeçar</button></div>
+      <p class="tip" id="tip">Com a = 0 o movimento é uniforme (MRU): a posição cresce em linha reta.</p>
+    </div>
+  </section>
+
+  <section id="teoria" class="sec2">
+    <h2>Posição, velocidade e aceleração.</h2>
+    <div class="theory">
+      <div class="card">
+        <h3>MRU: velocidade constante</h3>
+        <p>O corpo percorre distâncias iguais em tempos iguais. O gráfico s × t é uma reta.</p><div class="f">s = s₀ + v · t</div><div class="f">v<sub>média</sub> = Δs / Δt</div>
+      </div>
+      <div class="card">
+        <h3>MRUV: aceleração constante</h3>
+        <p>A velocidade muda sempre do mesmo tanto a cada segundo. O gráfico s × t é uma parábola.</p><div class="f">v = v₀ + a · t</div><div class="f">s = s₀ + v₀ t + a t² / 2</div>
+      </div>
+      <div class="card">
+        <h3>Torricelli</h3>
+        <p>Quando a questão não fala do tempo.</p><div class="f">v² = v₀² + 2 a Δs</div>
+      </div>
+      <div class="card">
+        <h3>Lendo gráficos</h3>
+        <p>No gráfico <b>v × t</b>, a <b>área</b> embaixo da linha é o deslocamento e a <b>inclinação</b> é a aceleração. Lembre de converter: 1 m/s = 3,6 km/h.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="questoes" class="sec2">
+    <div class="qhead">
+      <div>
+        <h2>Questões no estilo do ENEM</h2>
+        <p class="sample">Questões originais do FísicaLab.</p>
+      </div>
+      <div class="score"><div><b id="sOk">0</b>acertos</div><div><b id="sDone">0/0</b>respondidas</div></div>
+    </div>
+    <div class="qbar"><i id="qbar"></i></div>
+    <div id="qs"></div>
+    <button class="btn" id="resetQ">Refazer as questões</button>
+  </section>
+
+  <section class="others">
+    <h2>Outros módulos</h2>
+    <nav><a href="lancamento-obliquo.html">Lançamento oblíquo</a><a href="circuitos.html">Circuitos elétricos</a><a href="ondas.html">Ondas</a><a href="optica.html">Óptica</a><a href="trigonometria.html">Trigonometria</a><a href="mhs.html">Movimento harmônico</a><a href="newton.html">Leis de Newton</a><a href="energia.html">Energia mecânica</a><a href="hidrostatica.html">Hidrostática</a><a href="funcao-2-grau.html">Função do 2º grau</a><a href="cinematica.html" class="here">Cinemática</a><a href="calorimetria.html">Calorimetria</a><a href="eletrostatica.html">Eletrostática</a></nav>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>FísicaLab · <a href="../index.html">início</a></span><span>Questões originais, inspiradas no estilo da prova.</span></div></footer>
+
+<script src="../js/comum.js"></script>
+<script src="../js/cinematica.js"></script>
+</body>
+</html>

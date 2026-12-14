@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Volumes · FísicaLab</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<meta name="description" content="Aula interativa de volumes de sólidos geométricos com conversão para litros e exercícios no estilo do ENEM.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Literata:opsz,wght@7..72,600;7..72,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/modulo.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../index.html">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M3 24 Q14 -6 25 24" fill="none" stroke="#c1121f" stroke-width="2.5"/><circle cx="20" cy="12" r="3.5" fill="#0b4f8a"/></svg>
+      FísicaLab
+    </a>
+    <nav class="nav">
+      <a href="../index.html#modulos">Módulos</a>
+      <a href="index.html">Matemática</a>
+      <a href="#simulador">Ferramenta</a>
+      <a href="#questoes">Exercícios</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="head">
+    <a class="crumb" href="index.html">← Matemática essencial</a>
+    <h1>Volumes</h1>
+    <p>Caixa-d'água, lata, sorvete de casquinha: tudo é volume. Escolha o sólido, mude as medidas e veja o volume em m³ e em litros.</p>
+  </section>
+
+  <section id="simulador" class="lab">
+    <div class="stage">
+      <canvas id="cv" aria-label="Sólido geométrico desenhado com as medidas"></canvas>
+      <div class="read">
+        <div><span>Volume</span><b id="rV">–</b></div>
+        <div><span>Em litros</span><b id="rL">–</b></div>
+        <div><span>Fórmula</span><b id="rFm">–</b></div>
+        <div><span>Área da base</span><b id="rAb">–</b></div>
+      </div>
+    </div>
+    <div class="ctrl">
+      <label>Sólido<select id="sol"><option value="cubo">Cubo</option><option value="par">Paralelepípedo</option><option value="cil">Cilindro</option><option value="cone">Cone</option><option value="esf">Esfera</option></select></label>
+      <label><span class="row">Medida 1 <output id="o_m1"></output></span><input type="range" id="m1" min="0.1" max="3" step="0.1" value="1" data-unit=" m"></label>
+      <label><span class="row">Medida 2 <output id="o_m2"></output></span><input type="range" id="m2" min="0.1" max="3" step="0.1" value="0.5" data-unit=" m"></label>
+      <label><span class="row">Medida 3 <output id="o_m3"></output></span><input type="range" id="m3" min="0.1" max="3" step="0.1" value="2" data-unit=" m"></label>
+      <p class="tip" id="tip">1 m³ = 1000 litros. Uma caixa-d'água de 1 m × 1 m × 1 m guarda 1000 L.</p>
+    </div>
+  </section>
+
+  <section id="teoria" class="sec2">
+    <h2>Volume é área da base vezes altura (quase sempre).</h2>
+    <div class="theory">
+      <div class="card">
+        <h3>Prismas e cilindros</h3>
+        <p>Área da base multiplicada pela altura.</p><div class="f">paralelepípedo: V = a · b · c</div><div class="f">cubo: V = a³</div><div class="f">cilindro: V = π · r² · h</div>
+      </div>
+      <div class="card">
+        <h3>Pirâmides e cones</h3>
+        <p>Um terço do prisma ou cilindro de mesma base e altura.</p><div class="f">cone: V = π · r² · h / 3</div>
+      </div>
+      <div class="card">
+        <h3>Esfera</h3>
+        <div class="f">V = 4 · π · r³ / 3</div>
+      </div>
+      <div class="card">
+        <h3>Conversões</h3>
+        <div class="f">1 m³ = 1000 L</div><div class="f">1 dm³ = 1 L</div><div class="f">1 cm³ = 1 mL</div><p>Se todas as medidas dobram, o volume fica 2³ = 8 vezes maior.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="questoes" class="sec2">
+    <div class="qhead">
+      <div>
+        <h2>Exercícios no estilo do ENEM</h2>
+        <p class="sample">Exercícios originais do FísicaLab.</p>
+      </div>
+      <div class="score"><div><b id="sOk">0</b>acertos</div><div><b id="sDone">0/0</b>respondidas</div></div>
+    </div>
+    <div class="qbar"><i id="qbar"></i></div>
+    <div id="qs"></div>
+    <button class="btn" id="resetQ">Refazer os exercícios</button>
+  </section>
+
+  <section class="others">
+    <h2>Outras aulas de matemática</h2>
+    <nav><a href="equacao-1-grau.html">Equação do 1º grau</a><a href="equacao-2-grau.html">Equação do 2º grau</a><a href="funcao-afim.html">Função do 1º grau</a><a href="inequacoes.html">Inequações</a><a href="sistemas.html">Sistemas de equações</a><a href="porcentagem.html">Porcentagem</a><a href="regra-de-tres.html">Regra de três</a><a href="juros.html">Juros simples e compostos</a><a href="estatistica.html">Estatística</a><a href="probabilidade.html">Probabilidade</a><a href="areas.html">Áreas de figuras planas</a><a href="volumes.html" class="here">Volumes</a></nav>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>FísicaLab · <a href="../index.html">início</a> · <a href="index.html">matemática</a></span><span>Exercícios originais, inspirados no estilo da prova.</span></div></footer>
+
+<script src="../js/comum.js"></script>
+<script src="../js/mat/volumes.js"></script>
+</body>
+</html>

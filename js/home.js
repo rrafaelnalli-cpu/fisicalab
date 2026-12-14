@@ -20,7 +20,13 @@
     {t:"Hidrostática", d:"Densidade, empuxo, pressão e prensa hidráulica.", url:"modulos/hidrostatica.html", on:true,
      svg:'<rect x="40" y="35" width="180" height="50" fill="var(--blue)" opacity=".2"/><path d="M40 10 V85 H220 V10" fill="none" stroke="var(--muted)" stroke-width="2.5"/><rect x="110" y="20" width="36" height="30" fill="#c9a36b"/><line x1="40" y1="35" x2="220" y2="35" stroke="var(--blue)" stroke-width="2"/>'},
     {t:"Função do 2º grau", d:"Parábola, raízes, Bhaskara, vértice e máximo ou mínimo.", url:"modulos/funcao-2-grau.html", on:true,
-     svg:'<line x1="10" y1="60" x2="250" y2="60" stroke="var(--muted)"/><line x1="130" y1="5" x2="130" y2="88" stroke="var(--muted)"/><path d="M60 10 Q130 140 200 10" fill="none" stroke="var(--blue)" stroke-width="3"/><circle cx="91" cy="60" r="5" fill="var(--red)"/><circle cx="169" cy="60" r="5" fill="var(--red)"/>'}
+     svg:'<line x1="10" y1="60" x2="250" y2="60" stroke="var(--muted)"/><line x1="130" y1="5" x2="130" y2="88" stroke="var(--muted)"/><path d="M60 10 Q130 140 200 10" fill="none" stroke="var(--blue)" stroke-width="3"/><circle cx="91" cy="60" r="5" fill="var(--red)"/><circle cx="169" cy="60" r="5" fill="var(--red)"/>'},
+    {t:"Cinemática", d:"MRU, MRUV, Torricelli e leitura de gráficos.", url:"modulos/cinematica.html", on:true,
+     svg:'<line x1="20" y1="80" x2="240" y2="80" stroke="var(--muted)"/><line x1="20" y1="10" x2="20" y2="80" stroke="var(--muted)"/><path d="M20 78 Q140 75 240 12" fill="none" stroke="var(--blue)" stroke-width="3"/><path d="M20 70 L240 30" fill="none" stroke="var(--red)" stroke-width="2.5" stroke-dasharray="6 5"/>'},
+    {t:"Calorimetria", d:"Calor sensível, calor latente e mudanças de fase.", url:"modulos/calorimetria.html", on:true,
+     svg:'<path d="M20 82 L60 60 L105 60 L150 25 L215 25 L245 10" fill="none" stroke="var(--red)" stroke-width="3"/><line x1="20" y1="60" x2="245" y2="60" stroke="var(--muted)" stroke-dasharray="4 4"/><line x1="20" y1="25" x2="245" y2="25" stroke="var(--muted)" stroke-dasharray="4 4"/>'},
+    {t:"Eletrostática", d:"Cargas, lei de Coulomb, campo elétrico e eletrização.", url:"modulos/eletrostatica.html", on:true,
+     svg:'<circle cx="75" cy="45" r="18" fill="var(--red)"/><circle cx="185" cy="45" r="18" fill="var(--blue)"/><text x="75" y="52" text-anchor="middle" fill="#fff" font-size="22" font-weight="700">+</text><text x="185" y="52" text-anchor="middle" fill="#fff" font-size="22" font-weight="700">−</text><path d="M97 45 H125 M163 45 H135" stroke="var(--ink)" stroke-width="3"/>'}
   ];
   document.getElementById('mods').innerHTML = MODS.map(m => {
     const inner = `<svg viewBox="0 0 260 90" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${m.svg}</svg><span class="tag">${m.on ? 'Disponível' : 'Em breve'}</span><h3>${m.t}</h3><p>${m.d}</p>`;

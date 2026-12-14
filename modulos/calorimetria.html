@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calorimetria · FísicaLab</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<meta name="description" content="Simulador da curva de aquecimento da água com calor sensível e latente, fusão e ebulição, com questões no estilo do ENEM.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Literata:opsz,wght@7..72,600;7..72,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/modulo.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../index.html">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M3 24 Q14 -6 25 24" fill="none" stroke="#c1121f" stroke-width="2.5"/><circle cx="20" cy="12" r="3.5" fill="#0b4f8a"/></svg>
+      FísicaLab
+    </a>
+    <nav class="nav">
+      <a href="../index.html#modulos">Módulos</a>
+      <a href="../matematica/index.html">Matemática</a>
+      <a href="#simulador">Simulador</a>
+      <a href="#teoria">Teoria</a>
+      <a href="#questoes">Questões</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="head">
+    <a class="crumb" href="../index.html#modulos">← todos os módulos</a>
+    <h1>Calorimetria</h1>
+    <p>Coloque gelo a −20 °C no fogo e acompanhe: ele esquenta, derrete, a água esquenta, ferve e vira vapor. Nas mudanças de fase, a temperatura para.</p>
+  </section>
+
+  <section id="simulador" class="lab">
+    <div class="stage">
+      <canvas id="cv" aria-label="Curva de aquecimento da água com temperatura e calor recebido"></canvas>
+      <div class="read">
+        <div><span>Temperatura</span><b id="rT">–</b></div>
+        <div><span>Calor recebido</span><b id="rQ">–</b></div>
+        <div><span>Fase</span><b id="rF">–</b></div>
+        <div><span>Calor total até 120 °C</span><b id="rTot">–</b></div>
+      </div>
+    </div>
+    <div class="ctrl">
+      <label><span class="row">Massa de gelo <output id="o_m"></output></span><input type="range" id="m" min="50" max="500" step="50" value="100" data-unit=" g"></label>
+      <label><span class="row">Potência do fogo <output id="o_pot"></output></span><input type="range" id="pot" min="500" max="5000" step="500" value="2000" data-unit=" cal/s"></label>
+      <div class="btns"><button class="btn red" id="go">Aquecer</button><button class="btn" id="reset">Recomeçar</button></div>
+      <p class="tip" id="tip">Repare nos dois trechos retos: na fusão e na ebulição todo o calor vai para mudar de fase.</p>
+    </div>
+  </section>
+
+  <section id="teoria" class="sec2">
+    <h2>Calor sensível muda a temperatura; calor latente muda a fase.</h2>
+    <div class="theory">
+      <div class="card">
+        <h3>Calor sensível</h3>
+        <p>Faz a temperatura subir ou descer, sem mudar o estado.</p><div class="f">Q = m · c · ΔT</div><p>Água: c = 1 cal/g·°C. Gelo e vapor: c ≈ 0,5 cal/g·°C.</p>
+      </div>
+      <div class="card">
+        <h3>Calor latente</h3>
+        <p>Muda o estado com temperatura constante.</p><div class="f">Q = m · L</div><p>Fusão do gelo: L = 80 cal/g. Vaporização da água: L = 540 cal/g.</p>
+      </div>
+      <div class="card">
+        <h3>Equilíbrio térmico</h3>
+        <p>Num recipiente isolado, o calor que um corpo perde é o que o outro ganha.</p><div class="f">Q<sub>cedido</sub> + Q<sub>recebido</sub> = 0</div>
+      </div>
+      <div class="card">
+        <h3>Unidades</h3>
+        <div class="f">1 cal ≈ 4,2 J</div><p>Potência é calor por tempo: P = Q / Δt. Por isso um fogo mais forte aquece mais rápido, mas o calor total é o mesmo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="questoes" class="sec2">
+    <div class="qhead">
+      <div>
+        <h2>Questões no estilo do ENEM</h2>
+        <p class="sample">Questões originais do FísicaLab. Use c(água) = 1 cal/g·°C, c(gelo) = 0,5 cal/g·°C, L(fusão) = 80 cal/g e L(vaporização) = 540 cal/g.</p>
+      </div>
+      <div class="score"><div><b id="sOk">0</b>acertos</div><div><b id="sDone">0/0</b>respondidas</div></div>
+    </div>
+    <div class="qbar"><i id="qbar"></i></div>
+    <div id="qs"></div>
+    <button class="btn" id="resetQ">Refazer as questões</button>
+  </section>
+
+  <section class="others">
+    <h2>Outros módulos</h2>
+    <nav><a href="lancamento-obliquo.html">Lançamento oblíquo</a><a href="circuitos.html">Circuitos elétricos</a><a href="ondas.html">Ondas</a><a href="optica.html">Óptica</a><a href="trigonometria.html">Trigonometria</a><a href="mhs.html">Movimento harmônico</a><a href="newton.html">Leis de Newton</a><a href="energia.html">Energia mecânica</a><a href="hidrostatica.html">Hidrostática</a><a href="funcao-2-grau.html">Função do 2º grau</a><a href="cinematica.html">Cinemática</a><a href="calorimetria.html" class="here">Calorimetria</a><a href="eletrostatica.html">Eletrostática</a></nav>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>FísicaLab · <a href="../index.html">início</a></span><span>Questões originais, inspiradas no estilo da prova.</span></div></footer>
+
+<script src="../js/comum.js"></script>
+<script src="../js/calorimetria.js"></script>
+</body>
+</html>

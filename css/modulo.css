@@ -79,3 +79,4 @@
 .steps .m{font-family:"Literata",serif;font-size:clamp(19px,2.4vw,24px);overflow-x:auto;white-space:nowrap}
 .steps .c{display:block;font-size:14px;color:var(--muted);margin-top:2px;white-space:normal;font-family:"Inter",sans-serif}
 .steps li.res .m{color:var(--red);font-weight:700}
+.ctrl input[type=text]{font:16px "Inter",sans-serif;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;width:100%}

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estatística · FísicaLab</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<meta name="description" content="Aula interativa de estatística com média, mediana, moda e desvio padrão e exercícios no estilo do ENEM.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Literata:opsz,wght@7..72,600;7..72,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/modulo.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../index.html">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M3 24 Q14 -6 25 24" fill="none" stroke="#c1121f" stroke-width="2.5"/><circle cx="20" cy="12" r="3.5" fill="#0b4f8a"/></svg>
+      FísicaLab
+    </a>
+    <nav class="nav">
+      <a href="../index.html#modulos">Módulos</a>
+      <a href="index.html">Matemática</a>
+      <a href="#simulador">Ferramenta</a>
+      <a href="#questoes">Exercícios</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="head">
+    <a class="crumb" href="index.html">← Matemática essencial</a>
+    <h1>Estatística</h1>
+    <p>Digite um conjunto de números ou escolha um exemplo e veja as medidas que mais caem no ENEM calculadas e desenhadas.</p>
+  </section>
+
+  <section id="simulador" class="lab">
+    <div class="stage">
+      <canvas id="cv" aria-label="Gráfico dos dados com média e mediana marcadas"></canvas>
+      <div class="read">
+        <div><span>Média</span><b id="rMe">–</b></div>
+        <div><span>Mediana</span><b id="rMd">–</b></div>
+        <div><span>Moda</span><b id="rMo">–</b></div>
+        <div><span>Desvio padrão</span><b id="rDp">–</b></div>
+      </div>
+    </div>
+    <div class="ctrl">
+      <label>Dados (separados por vírgula ou espaço)<input type="text" id="dados" value="7, 8, 5, 9, 8, 6, 10" inputmode="decimal"></label>
+      <div class="btns"><button class="btn" data-ex="7, 8, 5, 9, 8, 6, 10">Notas</button><button class="btn" data-ex="1500, 1600, 1700, 1800, 12000">Salários</button><button class="btn" data-ex="2, 2, 3, 3, 3, 4, 5, 5">Gols</button></div>
+      <p class="tip" id="tip">Clique em "Salários": um valor muito alto puxa a média para cima, mas a mediana quase não muda.</p>
+    </div>
+  </section>
+
+  <section id="teoria" class="sec2">
+    <h2>Três jeitos de achar o "centro" dos dados.</h2>
+    <div class="theory">
+      <div class="card">
+        <h3>Média</h3>
+        <p>Some tudo e divida pela quantidade.</p><div class="f">x̄ = (x₁ + x₂ + … + xₙ) / n</div><p>Média ponderada: cada valor vezes o seu peso, dividido pela soma dos pesos.</p>
+      </div>
+      <div class="card">
+        <h3>Mediana</h3>
+        <p>Coloque em ordem e pegue o do meio. Se a quantidade for par, faça a média dos dois do meio.</p><div class="f">5, 6, 7, <b>8</b>, 8, 9, 10  →  mediana 8</div>
+      </div>
+      <div class="card">
+        <h3>Moda</h3>
+        <p>É o valor que mais aparece. Pode haver mais de uma moda, ou nenhuma.</p>
+      </div>
+      <div class="card">
+        <h3>Dispersão</h3>
+        <p><b>Amplitude</b> = maior − menor. O <b>desvio padrão</b> mede o quanto os dados se espalham em torno da média: quanto menor, mais regulares os dados.</p><div class="f">σ = √( Σ(xᵢ − x̄)² / n )</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="questoes" class="sec2">
+    <div class="qhead">
+      <div>
+        <h2>Exercícios no estilo do ENEM</h2>
+        <p class="sample">Exercícios originais do FísicaLab.</p>
+      </div>
+      <div class="score"><div><b id="sOk">0</b>acertos</div><div><b id="sDone">0/0</b>respondidas</div></div>
+    </div>
+    <div class="qbar"><i id="qbar"></i></div>
+    <div id="qs"></div>
+    <button class="btn" id="resetQ">Refazer os exercícios</button>
+  </section>
+
+  <section class="others">
+    <h2>Outras aulas de matemática</h2>
+    <nav><a href="equacao-1-grau.html">Equação do 1º grau</a><a href="equacao-2-grau.html">Equação do 2º grau</a><a href="funcao-afim.html">Função do 1º grau</a><a href="inequacoes.html">Inequações</a><a href="sistemas.html">Sistemas de equações</a><a href="porcentagem.html">Porcentagem</a><a href="regra-de-tres.html">Regra de três</a><a href="juros.html">Juros simples e compostos</a><a href="estatistica.html" class="here">Estatística</a><a href="probabilidade.html">Probabilidade</a><a href="areas.html">Áreas de figuras planas</a><a href="volumes.html">Volumes</a></nav>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>FísicaLab · <a href="../index.html">início</a> · <a href="index.html">matemática</a></span><span>Exercícios originais, inspirados no estilo da prova.</span></div></footer>
+
+<script src="../js/comum.js"></script>
+<script src="../js/mat/estatistica.js"></script>
+</body>
+</html>

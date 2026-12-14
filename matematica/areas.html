@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Áreas de figuras planas · FísicaLab</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<meta name="description" content="Aula interativa de áreas e perímetros de figuras planas com exercícios no estilo do ENEM.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Literata:opsz,wght@7..72,600;7..72,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/modulo.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="../index.html">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M3 24 Q14 -6 25 24" fill="none" stroke="#c1121f" stroke-width="2.5"/><circle cx="20" cy="12" r="3.5" fill="#0b4f8a"/></svg>
+      FísicaLab
+    </a>
+    <nav class="nav">
+      <a href="../index.html#modulos">Módulos</a>
+      <a href="index.html">Matemática</a>
+      <a href="#simulador">Ferramenta</a>
+      <a href="#questoes">Exercícios</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="head">
+    <a class="crumb" href="index.html">← Matemática essencial</a>
+    <h1>Áreas de figuras planas</h1>
+    <p>Escolha a figura, mude as medidas e veja a área e o perímetro calculados passo a passo.</p>
+  </section>
+
+  <section id="simulador" class="lab">
+    <div class="stage">
+      <canvas id="cv" aria-label="Figura plana desenhada com as medidas"></canvas>
+      <div class="read">
+        <div><span>Área</span><b id="rA">–</b></div>
+        <div><span>Perímetro</span><b id="rP">–</b></div>
+        <div><span>Fórmula</span><b id="rFm">–</b></div>
+        <div><span>Em cm²</span><b id="rU">–</b></div>
+      </div>
+    </div>
+    <div class="ctrl">
+      <label>Figura<select id="fig"><option value="ret">Retângulo</option><option value="tri">Triângulo retângulo</option><option value="cir">Círculo</option><option value="tra">Trapézio</option><option value="los">Losango</option></select></label>
+      <label><span class="row">Medida 1 <output id="o_m1"></output></span><input type="range" id="m1" min="1" max="20" step="1" value="8" data-unit=" m"></label>
+      <label><span class="row">Medida 2 <output id="o_m2"></output></span><input type="range" id="m2" min="1" max="20" step="1" value="5" data-unit=" m"></label>
+      <label><span class="row">Medida 3 <output id="o_m3"></output></span><input type="range" id="m3" min="1" max="20" step="1" value="4" data-unit=" m"></label>
+      <p class="tip" id="tip">Use π ≈ 3,14, como na maioria das provas.</p>
+    </div>
+  </section>
+
+  <section id="teoria" class="sec2">
+    <h2>As fórmulas que mais aparecem.</h2>
+    <div class="theory">
+      <div class="card">
+        <h3>Retângulo e quadrado</h3>
+        <div class="f">A = b · h</div><div class="f">quadrado: A = ℓ²</div><p>Perímetro é a soma de todos os lados.</p>
+      </div>
+      <div class="card">
+        <h3>Triângulo</h3>
+        <div class="f">A = b · h / 2</div><p>A altura é sempre perpendicular à base. No triângulo retângulo, os dois catetos fazem o papel de base e altura.</p>
+      </div>
+      <div class="card">
+        <h3>Círculo</h3>
+        <div class="f">A = π · r²</div><div class="f">comprimento = 2 · π · r</div><p>Cuidado: muitas questões dão o diâmetro, que é 2r.</p>
+      </div>
+      <div class="card">
+        <h3>Trapézio e losango</h3>
+        <div class="f">trapézio: A = (B + b) · h / 2</div><div class="f">losango: A = D · d / 2</div><p>Conversão: 1 m² = 10 000 cm²; 1 hectare = 10 000 m².</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="questoes" class="sec2">
+    <div class="qhead">
+      <div>
+        <h2>Exercícios no estilo do ENEM</h2>
+        <p class="sample">Exercícios originais do FísicaLab.</p>
+      </div>
+      <div class="score"><div><b id="sOk">0</b>acertos</div><div><b id="sDone">0/0</b>respondidas</div></div>
+    </div>
+    <div class="qbar"><i id="qbar"></i></div>
+    <div id="qs"></div>
+    <button class="btn" id="resetQ">Refazer os exercícios</button>
+  </section>
+
+  <section class="others">
+    <h2>Outras aulas de matemática</h2>
+    <nav><a href="equacao-1-grau.html">Equação do 1º grau</a><a href="equacao-2-grau.html">Equação do 2º grau</a><a href="funcao-afim.html">Função do 1º grau</a><a href="inequacoes.html">Inequações</a><a href="sistemas.html">Sistemas de equações</a><a href="porcentagem.html">Porcentagem</a><a href="regra-de-tres.html">Regra de três</a><a href="juros.html">Juros simples e compostos</a><a href="estatistica.html">Estatística</a><a href="probabilidade.html">Probabilidade</a><a href="areas.html" class="here">Áreas de figuras planas</a><a href="volumes.html">Volumes</a></nav>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>FísicaLab · <a href="../index.html">início</a> · <a href="index.html">matemática</a></span><span>Exercícios originais, inspirados no estilo da prova.</span></div></footer>
+
+<script src="../js/comum.js"></script>
+<script src="../js/mat/areas.js"></script>
+</body>
+</html>
